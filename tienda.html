@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peque's Moda Infantil · Comunión y ceremonia en Ciudad Real</title>
+<meta name="description" content="Peque's, moda infantil de 0 a 18 años en la Plaza Mayor de Ciudad Real. Comunión, ceremonia, bautizo y accesorios. Pide tu cita por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logos/11_final_avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="topbar" id="barra">Comuniones 2027 · Reserva tu cita de prueba · Plaza Mayor 21, Ciudad Real</div>
+<header>
+ <div class="wrap hd">
+  <div class="left"><a href="#visita">📍 Plaza Mayor 21</a><a href="#cita">📅 Cita previa</a></div>
+  <a class="logo" href="#"><img src="assets/logos/11_final_principal.svg" alt="Peque's Moda Infantil"></a>
+  <div class="right"><a href="tel:+34630201072"><span class="t">☎ 630 20 10 72</span></a><button class="pedido-btn" id="abrirPedido" aria-label="Ver mi pedido">🛍 <span class="t">Mi pedido</span> <b id="contador">0</b></button></div>
+ </div>
+ <nav class="main">
+  <a class="hl" href="#catalogo" data-filtro="comunion-nina">Comunión niña</a><a href="#catalogo" data-filtro="comunion-nino">Comunión niño</a><a href="#catalogo" data-filtro="ceremonia">Ceremonia</a><a href="#catalogo" data-filtro="accesorios">Accesorios</a><a href="#catalogo" data-filtro="bebe">Bebé</a><a href="#catalogo" data-filtro="regalos">Regalos</a><a href="#cita">Servicio</a><a href="#visita">La tienda</a>
+ </nav>
+</header>
+<div class="guirnalda" aria-hidden="true"></div>
+
+<section class="hero" style="padding:0" data-nota="La portada cambia sola con cada temporada: Navidad, invierno, comuniones, verano y otoño. Cambia el texto, los colores y la animación.">
+ <video src="assets/video/hero.mp4" poster="assets/img/em-sonrisa.jpg" autoplay muted loop playsinline></video>
+ <canvas id="particulas"></canvas>
+ <div class="wrap in">
+  <span class="eyebrow" id="heroAnte" style="margin-bottom:18px">Colección Comunión 2027</span>
+  <h1 id="heroTitulo">Vestimos sus<br><em>grandes momentos</em></h1>
+  <p id="heroTexto">Comunión, ceremonia y moda infantil de 0 a 18 años, elegida con mimo en el corazón de Ciudad Real.</p>
+  <div class="ctas"><a class="btn btn-light" href="#catalogo" id="heroBoton">Ver colección</a><a class="btn btn-line-light" href="#cita">Reservar cita de prueba</a></div>
+ </div>
+ <div class="sello" id="sello"><small>Tu tienda en la</small><b>Plaza Mayor</b><small>Ciudad Real</small></div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sec-h"><h2>¿Qué <em>buscas?</em></h2><p>Toca una categoría y te enseñamos lo que tenemos. Tallas de 0 meses a 18 años.</p></div>
+  <div class="ages">
+   <div class="age" data-filtro="comunion-nina"><div class="ph"><img src="assets/img/em-nina-largo.jpg" alt="" loading="lazy"></div><h3>Comunión niña</h3><small>Tallas 7 a 12</small></div>
+   <div class="age" data-filtro="comunion-nino"><div class="ph"><img src="assets/img/cc-azul.jpg" alt="" loading="lazy"></div><h3>Comunión niño</h3><small>Tallas 7 a 14</small></div>
+   <div class="age" data-filtro="ceremonia"><div class="ph"><img src="assets/img/em-salvia.jpg" alt="" loading="lazy"></div><h3>Ceremonia</h3><small>Bodas y bautizos</small></div>
+   <div class="age" data-filtro="ceremonia"><div class="ph"><img src="assets/img/em-nino-tirantes.jpg" alt="" loading="lazy"></div><h3>Niño</h3><small>2 a 10 años</small></div>
+   <div class="age" data-filtro="accesorios"><div class="ph"><img src="assets/img/acc-tocados.jpg" alt="" loading="lazy"></div><h3>Accesorios</h3><small>Tocados, cruces…</small></div>
+   <div class="age" data-filtro="bebe"><div class="ph"><img src="assets/img/bebe-card.jpg" alt="Bebé" loading="lazy"></div><h3>Bebé y bautizo</h3><small>Canastillas y regalos</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="catalogo" style="padding-top:0" data-nota="Escaparate: al tocar una prenda se elige el color (cambia la foto), la talla y la cantidad, y se puede escribir una nota. Todo se añade a «Mi pedido».">
+ <div class="wrap">
+  <div class="sec-h"><h2>Nuestro <em>escaparate</em></h2><p>Elige color y talla, añade tus notas (arreglos, fecha del evento…) y envíanos el pedido por WhatsApp. Te confirmamos disponibilidad y precio.</p></div>
+  <div class="filtros" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="bebe" id="bebe" data-nota="Sección de bebé con el vídeo que nos pasaste. Se ve entero, sin recortes, en móvil y ordenador.">
+ <div class="wrap bebe-row">
+  <div class="bebe-video"><video src="assets/video/bebe.mp4" poster="assets/img/bebe-video-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+  <div>
+   <span class="eyebrow">Bebé · 0 a 24 meses</span>
+   <h2 class="bebe-h">Para los que <em>acaban de llegar</em></h2>
+   <p>Primera puesta, canastillas de bautizo y regalos de nacimiento. Prendas suaves, de punto y algodón, elegidas para su primer gran momento.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn btn-dark" data-filtro="bebe">Ver bebé y bautizo</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/34630201072?text=Hola%20Peque%27s%2C%20busco%20un%20regalo%20para%20un%20beb%C3%A9.">Pedir consejo</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="edit" id="cita" data-nota="Servicios de la tienda. Hay que confirmar con Peque's cuáles se ofrecen (ajustes, señal, cita previa).">
+ <div class="wrap row">
+  <div class="imgs"><img src="assets/img/em-pareja.jpg" alt="" loading="lazy"><img src="assets/img/em-diadema.jpg" alt="" loading="lazy"></div>
+  <div>
+   <span class="eyebrow">El servicio Peque's</span>
+   <p class="quote" style="margin-top:16px">Un día así se prepara <em>con calma, de la mano</em> y sin prisas.</p>
+   <div class="servs">
+    <div class="serv"><h5><span>✿</span>Cita de prueba</h5><p>Reserva tu hora y te esperamos con los modelos de su talla preparados.</p></div>
+    <div class="serv"><h5><span>✂</span>Ajustes a medida</h5><p>Bajos, mangas y cintura para que todo quede perfecto el gran día.</p></div>
+    <div class="serv"><h5><span>♡</span>Look completo</h5><p>Tocado, cruz, calzado y detalles a juego con su vestido o traje.</p></div>
+    <div class="serv"><h5><span>☎</span>Por WhatsApp</h5><p>¿No puedes venir? Te enviamos fotos y te reservamos la talla.</p></div>
+   </div>
+   <a class="btn btn-dark" style="margin-top:34px" target="_blank" rel="noopener" href="https://wa.me/34630201072?text=Hola%20Peque%27s%2C%20me%20gustar%C3%ADa%20pedir%20cita%20para%20probar%20ropa%20de%20comuni%C3%B3n.">Pedir cita por WhatsApp</a>
+  </div>
+ </div>
+</section>
+
+<section style="padding-bottom:0">
+ <div class="wrap">
+  <div class="banner"><img src="assets/logos/14_banner_sin_nina.svg" alt="Peque's Moda Infantil" loading="lazy"></div>
+  <div class="brands"><span>Eva Martínez</span><span class="caps">CLUB CADETE</span><span>Novadrina</span><span>Montecelo</span><span class="caps">+ MARCAS</span></div>
+ </div>
+</section>
+
+<section id="visita" data-nota="Datos de la ficha única. El horario está pendiente de confirmar.">
+ <div class="wrap">
+  <div class="visit">
+   <div class="tx">
+    <span class="eyebrow" style="opacity:.7">Ven a vernos</span>
+    <h2 style="margin-top:14px">En plena <em>Plaza Mayor</em> de Ciudad Real</h2>
+    <dl><dt>Dirección</dt><dd>Plaza Mayor, 21 · Local 4<br>13001 Ciudad Real</dd><dt>Teléfono</dt><dd>630 20 10 72 · WhatsApp</dd><dt>Horario</dt><dd>Lunes a sábado<br>10:00–14:00 · 17:30–20:30 <em style="opacity:.6">(a confirmar)</em></dd></dl>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+21+Ciudad+Real">Cómo llegar</a><a class="btn btn-line-light" target="_blank" rel="noopener" href="https://wa.me/34630201072">Escríbenos</a></div>
+   </div>
+   <div class="img"><img src="assets/img/em-trio-puerta.jpg" alt="" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="assets/logos/11_final_negativo.svg" alt="Peque's" style="height:78px;margin:-10px 0 12px -14px"><p style="opacity:.8;max-width:300px">Moda infantil, comunión y ceremonia de 0 a 18 años. Plaza Mayor 21, Local 4 · Ciudad Real.</p></div>
+   <div><h6>Comprar</h6><ul><li>Comunión niña</li><li>Comunión niño</li><li>Ceremonia</li><li>Accesorios</li><li>Regalos</li></ul></div>
+   <div><h6>Ayuda</h6><ul><li>Guía de tallas</li><li>Política de cambios</li><li>Cita previa</li><li>Encargos de comunión</li></ul></div>
+   <div><h6>Contacto</h6><ul><li>WhatsApp 630 20 10 72</li><li>hola@pequesciudadreal.es</li><li>Instagram @peques.ciudadreal</li><li>Facebook</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2027 Peque's Moda Infantil · pequesciudadreal.es</span><span>Aviso legal · Privacidad · Cookies</span></div>
+ </div>
+</footer>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/34630201072">💬 WhatsApp</a>
+
+<!-- panel de demostración (se quita al publicar la web definitiva) -->
+<div class="demo" id="demo">
+ <button class="min" id="demoMin" aria-label="Minimizar">–</button>
+ <button class="abrir" id="demoAbrir">⚙ Borrador · temporadas y notas</button>
+ <b>Borrador · ver temporada</b>
+ <div class="temas" id="temasBtns"></div>
+ <button class="notas-tg" id="notasTg">📝 Mostrar notas en la página</button>
+ <a href="notas.html">📖 Leer las notas del proyecto →</a>
+ <a href="index.html">← Volver a las propuestas</a>
+</div>
+
+<!-- ficha de producto -->
+<div class="capa" id="capa"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+ <button class="cerrar" id="mCerrar" aria-label="Cerrar">×</button>
+ <div class="foto"><img id="mFoto" alt=""></div>
+ <div class="info">
+  <div class="eyebrow" id="mMarca" style="color:var(--gris)"></div>
+  <h3 id="mTitulo"></h3>
+  <p class="desc" id="mDesc"></p>
+  <p class="precio">Precio: <b>consultar en tienda</b></p>
+  <div class="opt"><label>Color <span id="mColorNom"></span></label><div class="colores" id="mColores"></div></div>
+  <div class="opt"><label>Talla <span><a href="notas.html#tallas" style="text-decoration:underline">Guía de tallas</a></span></label><div class="tallas" id="mTallas"></div></div>
+  <div class="opt"><label>Cantidad</label><div class="cant"><button id="mMenos" aria-label="Menos">−</button><span id="mCant">1</span><button id="mMas" aria-label="Más">+</button></div></div>
+  <div class="opt"><label for="mNota">Notas para este artículo <span>opcional</span></label><textarea id="mNota" maxlength="300" placeholder="Ej.: es para el 8 de mayo, el bajo 2 cm más corto, quiero el fajín en salvia…"></textarea><p class="ayuda" id="mNotaAyuda">Escribe aquí arreglos, fechas o cualquier detalle.</p></div>
+  <p class="aviso" id="mAviso"></p>
+  <button class="btn btn-acc" id="mAnadir" style="width:100%;margin-top:6px">Añadir a mi pedido</button>
+ </div>
+</div></div>
+
+<!-- cajón del pedido -->
+<aside class="cajon" id="cajon" aria-label="Mi pedido">
+ <button class="cerrar" id="cCerrar" aria-label="Cerrar">×</button>
+ <div class="cab"><span class="eyebrow" style="color:var(--gris)">Reserva sin pago</span><h3>Mi pedido</h3></div>
+ <div class="cuerpo" id="cLineas"></div>
+ <div class="pie" id="cPie">
+  <div class="campos">
+   <div class="dos"><input type="text" id="cNombre" placeholder="Tu nombre"><input type="text" id="cFecha" placeholder="Fecha del evento"></div>
+   <textarea id="cNota" maxlength="500" placeholder="Notas generales del pedido (ej.: prefiero recoger el sábado, ¿podéis envolverlo para regalo?)"></textarea>
+  </div>
+  <button class="btn btn-acc" id="cEnviar" style="width:100%;margin-top:12px">Enviar pedido por WhatsApp</button>
+  <p class="ayuda" style="text-align:center">No se paga nada ahora: Peque's te confirma disponibilidad, precio y fecha de recogida.</p>
+ </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="assets/productos.js"></script>
+<script src="assets/temas.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logos/11_final_avatar.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peque's · Moda infantil a todo color — Propuesta B «Color Club»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F7F1E8;--noche:#22304A;--rosa:#E3A6A1;--rosaClaro:#F6DAD6;--salvia:#9FB295;--salviaClaro:#DDE6D6;--cielo:#A9C9DA;--cieloClaro:#DCEBF2;--mandarina:#EE7A3A;--sol:#F3BE4A;--solClaro:#FBE7B5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;color:var(--noche);background:var(--crema);line-height:1.55}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:-.01em}
+.it{font-family:Fraunces,serif;font-style:italic;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;border:2.5px solid var(--noche);box-shadow:4px 4px 0 var(--noche);transition:.15s;background:#fff}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--noche)}
+.btn-m{background:var(--mandarina);color:#fff}.btn-s{background:var(--sol)}.btn-n{background:var(--noche);color:#fff;box-shadow:4px 4px 0 var(--mandarina)}
+.note{background:#fff8d6;border-bottom:1px dashed #d6b84a;color:#5c4b00;font-size:12px;padding:8px 14px;text-align:center}
+.ticker{background:var(--mandarina);color:#fff;overflow:hidden;white-space:nowrap;font-family:Fredoka;font-weight:600;font-size:15px;padding:10px 0}
+.ticker div{display:inline-block;animation:mq 30s linear infinite}
+.ticker span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{background:var(--crema);position:sticky;top:0;z-index:20;border-bottom:2.5px solid var(--noche)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+.hd img{height:62px}
+.hd nav{display:flex;gap:6px;font-weight:700;font-size:14px}
+.hd nav a{padding:9px 14px;border-radius:99px}
+.hd nav a:hover,.hd nav a.on{background:var(--sol)}
+.hd .ic{display:flex;gap:10px}
+.hd .ic span{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--noche);display:grid;place-items:center;background:#fff;font-size:17px;position:relative}
+.hd .ic span b{position:absolute;top:-6px;right:-6px;background:var(--mandarina);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:690px;border-bottom:2.5px solid var(--noche)}
+.hero .l{background:var(--cieloClaro);padding:80px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(50px,6.2vw,96px);line-height:.95}
+.hero h1 .it{color:var(--mandarina);font-size:1.02em}
+.hero p{font-size:19px;max-width:470px;margin:24px 0 34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .r{position:relative;background:var(--sol);overflow:hidden}
+.hero .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--mandarina);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fredoka;font-weight:600;font-size:21px;line-height:1.05;border:2.5px solid var(--noche);transform:rotate(-12deg);z-index:3}
+.blob{position:absolute;border-radius:50%;opacity:.9}
+/* bubbles */
+section{padding:90px 0}
+.title{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px;gap:20px}
+.title h2{font-size:clamp(36px,4.4vw,58px);line-height:1}
+.bubbles{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.bub{text-align:center}
+.bub .c{aspect-ratio:1;border-radius:50%;border:2.5px solid var(--noche);overflow:hidden;transition:.2s}
+.bub:hover .c{transform:translateY(-6px) rotate(-3deg)}
+.bub .c img{width:100%;height:100%;object-fit:cover}
+.bub h3{font-size:22px;margin-top:12px}.bub small{font-size:13px;opacity:.7}
+/* comunion */
+.com{background:var(--noche);color:var(--crema);border-top:2.5px solid var(--noche)}
+.com .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.com .card{border-radius:26px;overflow:hidden;position:relative;aspect-ratio:3/4;border:2.5px solid var(--crema)}
+.com .card img{width:100%;height:100%;object-fit:cover}
+.com .card .lb{position:absolute;left:16px;right:16px;bottom:16px;background:var(--crema);color:var(--noche);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.com .card .lb h4{font-size:22px}.com .card .lb span{font-size:13px}
+.com .card .lb i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--mandarina);color:#fff;display:grid;place-items:center;font-size:20px}
+/* products */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.p .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;border:2.5px solid var(--noche);position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover}
+.p .ph .t{position:absolute;top:12px;left:12px;font-family:Fredoka;font-weight:600;font-size:13px;background:var(--sol);border:2px solid var(--noche);padding:4px 12px;border-radius:99px}
+.p .ph .add{position:absolute;right:12px;bottom:12px;background:#fff;border:2px solid var(--noche);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+.p h4{font-size:20px;margin-top:12px}.p .b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:10px}
+.p .row{display:flex;justify-content:space-between;font-size:14px;margin-top:2px}
+.dots{display:flex;gap:6px;margin-top:8px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--noche)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{border:2.5px solid var(--noche);border-radius:24px;padding:28px;background:#fff}
+.why div:nth-child(1){background:var(--rosaClaro)}.why div:nth-child(2){background:var(--solClaro)}.why div:nth-child(3){background:var(--salviaClaro)}.why div:nth-child(4){background:var(--cieloClaro)}
+.why b{font-size:34px;display:block}
+.why h4{font-size:22px;margin:10px 0 6px}
+.why p{font-size:15px}
+/* banner */
+.ban{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--noche);border-radius:32px;overflow:hidden;background:var(--mandarina);color:#fff}
+.ban .tx{padding:60px}
+.ban h2{font-size:58px;line-height:.98}
+.ban .img{position:relative;min-height:460px;background:var(--sol)}
+.ban .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* acc */
+.acc{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px}
+.acc a{flex:0 0 250px;border-radius:24px;overflow:hidden;border:2.5px solid var(--noche);position:relative}
+.acc img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.acc span{position:absolute;left:12px;bottom:12px;background:#fff;border:2px solid var(--noche);border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px}
+/* tienda */
+.shop{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:stretch}
+.shop .map{border:2.5px solid var(--noche);border-radius:28px;background:var(--salviaClaro) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><path d="M0 40h80M40 0v80" stroke="%23ffffff" stroke-width="6"/></svg>');position:relative;min-height:420px}
+.shop .pin{position:absolute;left:50%;top:45%;transform:translate(-50%,-100%);background:var(--mandarina);color:#fff;border:2.5px solid var(--noche);border-radius:20px;padding:12px 18px;font-family:Fredoka;font-weight:600;white-space:nowrap}
+.shop .info{border:2.5px solid var(--noche);border-radius:28px;padding:48px;background:#fff}
+.shop h2{font-size:48px;line-height:1}
+.shop ul{list-style:none;margin:24px 0 30px;font-size:16px}.shop li{padding:10px 0;border-bottom:1.5px dashed #c9bfae}
+.news{background:var(--rosaClaro);border:2.5px solid var(--noche);border-radius:32px;padding:56px;text-align:center}
+.news h2{font-size:50px;line-height:1}.news p{margin:12px auto 26px;max-width:520px}
+.news form{display:flex;gap:10px;max-width:520px;margin:0 auto}.news input{flex:1;border:2.5px solid var(--noche);border-radius:99px;padding:14px 20px;font:inherit}
+footer{background:var(--noche);color:var(--crema);margin-top:90px;padding:64px 0 28px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:14px}
+footer h6{font-family:Fredoka;font-size:17px;margin-bottom:12px;color:var(--sol)}
+footer li{list-style:none;margin:7px 0;opacity:.85}
+.wave{display:block;width:100%;height:40px}
+@media(max-width:900px){.wrap{padding:0 18px}.hd nav{display:none}.hd img{height:46px}.hero,.ban,.shop{grid-template-columns:1fr}.hero .l{padding:48px 22px}.hero .r{min-height:420px}.bubbles{grid-template-columns:repeat(3,1fr)}.com .g{grid-template-columns:1fr}.pg,.why{grid-template-columns:1fr 1fr}.ban .tx,.shop .info,.news{padding:30px}.ban h2{font-size:40px}footer .cols{grid-template-columns:1fr 1fr}.sticker{width:110px;height:110px;font-size:16px}.news form{flex-direction:column}.news h2{font-size:38px}html,body{overflow-x:hidden}}
+</style>
+</head>
+<body>
+<div class="note">Propuesta B «Color Club» · Borrador de diseño · <a href="index.html" style="text-decoration:underline">← volver a las propuestas</a></div>
+<div class="ticker"><div><span>★ Comunión 2027: reserva tu cita</span><span>★ Tallas de 0 meses a 18 años</span><span>★ Envíos a toda España</span><span>★ Recogida gratis en la Plaza Mayor</span><span>★ Asesoramiento por WhatsApp</span><span>★ Comunión 2027: reserva tu cita</span><span>★ Tallas de 0 meses a 18 años</span><span>★ Envíos a toda España</span><span>★ Recogida gratis en la Plaza Mayor</span><span>★ Asesoramiento por WhatsApp</span></div></div>
+<header><div class="wrap hd">
+ <a href="#"><img src="assets/logos/11_final_principal.svg" alt="Peque's"></a>
+ <nav><a class="on" href="#">Comunión</a><a href="#">Bebé</a><a href="#">Niña</a><a href="#">Niño</a><a href="#">Junior</a><a href="#">Accesorios</a><a href="#">La tienda</a></nav>
+ <div class="ic"><span>🔍</span><span>♡</span><span>🛍<b>0</b></span></div>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <div class="l">
+  <div class="blob" style="width:260px;height:260px;background:var(--rosaClaro);right:-80px;top:-80px"></div>
+  <div class="blob" style="width:120px;height:120px;background:var(--sol);left:40%;bottom:-50px"></div>
+  <h1 style="position:relative">Su gran día,<br><span class="it">a todo color</span></h1>
+  <p style="position:relative">Trajes y vestidos de comunión, ceremonia y moda de 0 a 18 años. Elegidos uno a uno en nuestra tienda de la Plaza Mayor de Ciudad Real.</p>
+  <div class="ctas" style="position:relative"><a class="btn btn-m" href="#">Ver Comunión 2027 →</a><a class="btn" href="#">📅 Pide tu cita</a></div>
+ </div>
+ <div class="r"><img src="assets/img/nv-azor.jpg" alt=""><div class="sticker" style="left:30px;bottom:40px">¡Nueva<br>colección<br>2027!</div></div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="title"><h2>¿Qué <span class="it" style="color:var(--mandarina)">buscas</span> hoy?</h2><a class="btn btn-s" href="#">Guía de tallas</a></div>
+  <div class="bubbles">
+   <a class="bub" href="#"><div class="c" style="background:var(--rosaClaro)"><img src="assets/img/bebe-video-poster.jpg" alt="" style="object-position:52% 45%"></div><h3>Bebé</h3><small>0–24 meses</small></a>
+   <a class="bub" href="#"><div class="c"><img src="assets/img/em-sonrisa.jpg" alt=""></div><h3>Niña</h3><small>2–16 años</small></a>
+   <a class="bub" href="#"><div class="c"><img src="assets/img/em-nino-blanco.jpg" alt=""></div><h3>Niño</h3><small>2–16 años</small></a>
+   <a class="bub" href="#"><div class="c"><img src="assets/img/nv-lille.jpg" alt=""></div><h3>Junior</h3><small>hasta 18</small></a>
+   <a class="bub" href="#"><div class="c"><img src="assets/img/cc-retrato.jpg" alt=""></div><h3>Comunión</h3><small>niña y niño</small></a>
+   <a class="bub" href="#"><div class="c"><img src="assets/img/acc-espartenas-verde.jpg" alt=""></div><h3>Accesorios</h3><small>el toque final</small></a>
+  </div>
+ </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 40 C240 0 480 0 720 20 C960 40 1200 40 1440 10 L1440 40 Z" fill="#22304A"/></svg>
+<section class="com" style="border:0">
+ <div class="wrap">
+  <div class="title"><h2>Comunión <span class="it" style="color:var(--sol)">2027</span></h2><p style="max-width:420px;opacity:.85">Tres estilos para un mismo día. Elige el suyo y lo vemos juntos en tienda, con ajustes incluidos en el servicio de cita.</p></div>
+  <div class="g">
+   <a class="card" href="#"><img src="assets/img/em-rosa-tul.jpg" alt=""><div class="lb"><div><h4>Romántica</h4><span>Vestidos de tul y batista</span></div><i>→</i></div></a>
+   <a class="card" href="#"><img src="assets/img/cc-azul.jpg" alt=""><div class="lb"><div><h4>Almirante</h4><span>Chaquetas con galón</span></div><i>→</i></div></a>
+   <a class="card" href="#"><img src="assets/img/nv-aqua.jpg" alt=""><div class="lb"><div><h4>Marinero</h4><span>Clásico que nunca falla</span></div><i>→</i></div></a>
+  </div>
+ </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L1440 0 L1440 30 C1200 0 960 0 720 20 C480 40 240 40 0 10 Z" fill="#22304A"/></svg>
+
+<section>
+ <div class="wrap">
+  <div class="title"><h2>Favoritos de <span class="it" style="color:var(--mandarina)">la tienda</span></h2><a class="btn" href="#">Ver todo →</a></div>
+  <div class="pg">
+   <div class="p"><div class="ph"><img src="assets/img/em-salvia.jpg" alt=""><span class="t">Nuevo</span><span class="add">+ Añadir</span></div><div class="b">Eva Martínez</div><h4>Vestido volantes salvia</h4><div class="row"><span>Consultar precio</span><span>T. 2–10</span></div><div class="dots"><i style="background:var(--salvia)"></i><i style="background:var(--rosa)"></i><i style="background:var(--cielo)"></i></div></div>
+   <div class="p"><div class="ph" style="background:var(--sol)"><img src="assets/img/nv-genova.jpg" alt=""><span class="t">Top ventas</span><span class="add">+ Añadir</span></div><div class="b">Novadrina</div><h4>Americana Génova</h4><div class="row"><span>Consultar precio</span><span>T. 8–14</span></div><div class="dots"><i style="background:#fff"></i><i style="background:var(--noche)"></i></div></div>
+   <div class="p"><div class="ph"><img src="assets/img/em-nino-tirantes.jpg" alt=""><span class="add">+ Añadir</span></div><div class="b">Eva Martínez</div><h4>Conjunto tirantes caqui</h4><div class="row"><span>Consultar precio</span><span>T. 2–8</span></div><div class="dots"><i style="background:#8a8a64"></i><i style="background:#c7a99a"></i></div></div>
+   <div class="p"><div class="ph"><img src="assets/img/cc-marinero2.jpg" alt=""><span class="t">Comunión</span><span class="add">+ Añadir</span></div><div class="b">Club Cadete</div><h4>Marinero celeste</h4><div class="row"><span>Consultar precio</span><span>T. 8–14</span></div><div class="dots"><i style="background:var(--cielo)"></i><i style="background:#fff"></i></div></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="why">
+   <div><b>📅</b><h4>Cita sin esperas</h4><p>Reserva tu hora y te tenemos su talla preparada.</p></div>
+   <div><b>✂️</b><h4>Ajustes a medida</h4><p>Para que el traje quede perfecto el día de la ceremonia.</p></div>
+   <div><b>🎀</b><h4>Look completo</h4><p>Tocados, cruces y calzado a juego en el mismo sitio.</p></div>
+   <div><b>📦</b><h4>Compra como quieras</h4><p>Online, por WhatsApp o en la Plaza Mayor.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="ban">
+   <div class="tx"><span style="font-weight:700;letter-spacing:.15em;font-size:13px">CEREMONIA Y BODAS</span><h2 style="margin:14px 0 18px">Pajes, arras y invitados <span class="it">con estilo</span></h2><p style="margin-bottom:28px;max-width:420px">Si en casa hay boda, bautizo o comunión de un hermano, tenemos el look para toda la familia peque.</p><a class="btn btn-n" href="#">Ver ceremonia →</a></div>
+   <div class="img"><img src="assets/img/em-trio-puerta.jpg" alt=""></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="title"><h2>El <span class="it" style="color:var(--mandarina)">toque final</span></h2><p style="max-width:380px">Accesorios de comunión hechos con mimo.</p></div>
+  <div class="acc">
+   <a href="#"><img src="assets/img/acc-tocados.jpg" alt=""><span>Tocados</span></a>
+   <a href="#"><img src="assets/img/acc-cruz-marin.jpg" alt=""><span>Cruces</span></a>
+   <a href="#"><img src="assets/img/acc-espartenas.jpg" alt=""><span>Esparteñas</span></a>
+   <a href="#"><img src="assets/img/acc-zapatillas.jpg" alt=""><span>Zapatillas</span></a>
+   <a href="#"><img src="assets/img/acc-coleccion-iria.jpg" alt=""><span>Cestas</span></a>
+   <a href="#"><img src="assets/img/acc-bautizo.jpg" alt=""><span>Bautizo</span></a>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap shop">
+  <div class="map"><div class="pin">📍 Peque's · Plaza Mayor 21</div></div>
+  <div class="info"><h2>Ven a la <span class="it" style="color:var(--mandarina)">Plaza Mayor</span></h2>
+   <ul><li>📍 Plaza Mayor, 21 · Local 4 · Ciudad Real</li><li>☎️ 630 20 10 72</li><li>🕐 Lunes a sábado · 10:00–14:00 y 17:30–20:30 <em style="opacity:.6">(a confirmar)</em></li><li>💬 WhatsApp para dudas y reservas</li></ul>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-m" href="#">Reservar cita</a><a class="btn" href="#">Cómo llegar</a></div></div>
+ </div>
+</section>
+
+<section style="padding-top:0"><div class="wrap"><div class="news"><h2>Únete al <span class="it">Club Peque's</span></h2><p>Novedades antes que nadie, avisos de nuevas colecciones y un detalle por su cumpleaños.</p><form onsubmit="return false"><input placeholder="Tu email"><button class="btn btn-n">¡Me apunto!</button></form></div></div></section>
+
+<footer><div class="wrap"><div class="cols">
+ <div><img src="assets/logos/11_final_negativo.svg" alt="Peque's" style="height:80px;margin-bottom:14px"><p style="opacity:.8;max-width:280px;font-size:14px">Moda infantil, comunión y ceremonia de 0 a 18 años en Ciudad Real.</p></div>
+ <div><h6>Comprar</h6><ul><li>Comunión</li><li>Bebé</li><li>Niña</li><li>Niño</li><li>Accesorios</li></ul></div>
+ <div><h6>Ayuda</h6><ul><li>Guía de tallas</li><li>Envíos y cambios</li><li>Cita previa</li><li>Contacto</li></ul></div>
+ <div><h6>Síguenos</h6><ul><li>Instagram @peques.ciudadreal</li><li>Facebook</li><li>WhatsApp</li></ul></div>
+</div><p style="opacity:.5;font-size:12px;margin-top:40px">© Peque's · Aviso legal · Privacidad · Cookies</p></div></footer>
+</body></html>
