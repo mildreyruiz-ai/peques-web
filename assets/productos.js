@@ -147,12 +147,19 @@ const PRODUCTOS = [
   },
   {
     id: "caja-bautizo", nombre: "Caja de bautizo", marca: "Montecelo",
-    categoria: "regalos", etiqueta: "Ideal para regalar",
-    descripcion: "Caja de regalo con babero, toquilla y detalles a juego.",
+    categoria: "bebe", etiqueta: "Bebé",
+    descripcion: "Canastilla de bautizo con babero, toquilla, vela y concha. Se puede personalizar con el nombre y la fecha.",
     colores: [
-      { nombre: "Azul", hex: "#A9C9DA", img: "acc-bautizo.jpg" },
-      { nombre: "Comunión", hex: "#E6E0D2", img: "acc-caja-comunion.jpg" }
+      { nombre: "Natural", hex: "#E9DCC6", img: "bebe-caja-bautizo.jpg" },
+      { nombre: "Azul", hex: "#A9C9DA", img: "acc-bautizo.jpg" }
     ],
+    tallas: ["Única"], personalizable: true
+  },
+  {
+    id: "caja-comunion", nombre: "Caja de recuerdo de comunión", marca: "Montecelo",
+    categoria: "regalos", etiqueta: "Ideal para regalar",
+    descripcion: "Caja de recuerdo con vela, babero y detalles para guardar el día.",
+    colores: [{ nombre: "Natural", hex: "#E6E0D2", img: "acc-caja-comunion.jpg" }],
     tallas: ["Única"]
   },
   {
@@ -177,5 +184,6 @@ const CATEGORIAS = [
   { id: "comunion-nino", nombre: "Comunión niño" },
   { id: "ceremonia", nombre: "Ceremonia" },
   { id: "accesorios", nombre: "Accesorios" },
+  { id: "bebe", nombre: "Bebé y bautizo" },
   { id: "regalos", nombre: "Regalos" }
 ];

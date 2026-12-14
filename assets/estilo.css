@@ -64,7 +64,7 @@ section{padding:90px 0}
 /* edades */
 .ages{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .age{text-align:center;cursor:pointer}
-.age .ph{aspect-ratio:3/4;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--crema2)}
+.age .ph{aspect-ratio:3/4;border-radius:70px 70px var(--r) var(--r);overflow:hidden;background:var(--crema2)}
 .age .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .age:hover .ph img{transform:scale(1.05)}
 .age h3{font-size:22px;margin-top:12px}
@@ -86,6 +86,13 @@ section{padding:90px 0}
 .dots{display:flex;gap:6px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;border:1px solid #0002;display:block}
 .dots span{font-size:12px;color:var(--gris);margin-left:4px}
+/* bebé */
+.bebe{padding-top:0}
+.bebe-row{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.bebe-video{border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--crema2)}
+.bebe-video video{width:100%;height:100%;object-fit:cover;display:block}
+.bebe-h{font-size:clamp(32px,3.6vw,48px);line-height:1.08;margin:12px 0 14px}.bebe-h em{font-style:italic;color:var(--acento)}
+.bebe p{color:#3f4a5a;font-size:16px;max-width:460px}
 /* servicio */
 .edit{background:var(--seccion)}
 .edit .row{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
@@ -171,8 +178,15 @@ textarea{min-height:84px;resize:vertical}
 .vacio{text-align:center;padding:50px 10px;color:var(--gris)}
 .campos{display:grid;gap:10px;margin-top:16px}
 .campos .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--noche);color:var(--crema);padding:13px 22px;border-radius:99px;z-index:120;transition:.3s;font-size:14px}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--noche);color:var(--crema);padding:13px 22px;border-radius:99px;z-index:120;transition:.3s;font-size:14px}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+/* encuadre: nunca cortar cabezas. Fotos verticales ancladas arriba; horizontales con foco propio */
+.card .ph img,.age .ph img,.edit .imgs img,.modal .foto img,.linea img{object-position:50% 0}
+img[src$="nv-lille.jpg"]{object-position:30% 20%!important}
+img[src$="em-lazo-pelo.jpg"]{object-position:50% 30%!important}
+img[src$="acc-espartenas.jpg"]{object-position:50% 50%!important}
+img[src$="em-trio-puerta.jpg"]{object-position:50% 20%!important}
+.hero video{object-position:45% 50%}
 @media (max-width:900px){
  .wrap{padding:0 18px}
  .hd{grid-template-columns:auto 1fr auto;height:64px}.hd .logo img{height:42px}.hd .left{display:none}.hd .right .t{display:none}
@@ -190,5 +204,26 @@ textarea{min-height:84px;resize:vertical}
  .demo{left:10px;bottom:10px;max-width:200px}
  .wa{right:12px;bottom:12px;padding:12px 16px}
  body.ver-notas [data-nota]:before{left:10px;right:10px;max-width:none}
+ .hero{height:calc(100svh - 200px);min-height:520px}
+ .hero:after,body[data-tema] .hero:after{background:linear-gradient(0deg,rgba(20,26,40,.78) 0%,rgba(20,26,40,.35) 55%,rgba(20,26,40,.1) 100%)}
+ .hero .in{padding-bottom:92px}.hero p{font-size:16.5px;margin:16px 0 22px}.hero .ctas .btn{padding:12px 20px;font-size:14.5px}
+ .age h3{font-size:17px;line-height:1.15}.age small{font-size:12px}.ages{gap:14px 10px}
+ .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 22px;padding:0 18px 4px;scrollbar-width:none}.filtros::-webkit-scrollbar{display:none}
+ .filtros button{white-space:nowrap;flex:none}
+ .servs{grid-template-columns:1fr;gap:16px}.edit .row{gap:36px}
+ .visit dl{grid-template-columns:84px 1fr;gap:10px 12px;font-size:14.5px}
+ textarea,input[type=text],input[type=date]{font-size:16px}
+ .modal .info{padding-bottom:0}
+ #mAnadir{position:sticky;bottom:0;margin:10px 0 0;border-radius:99px;box-shadow:0 -10px 20px var(--crema)}
+ .modal .info:after{content:"";display:block;height:16px}
+ .tallas button{min-width:50px;height:46px}
+ .colores button{width:42px;height:42px}
+ .demo{bottom:12px;left:12px}
+ .cajon .cab,.cajon .cuerpo,.cajon .pie{padding-left:18px;padding-right:18px}
+ .campos .dos{grid-template-columns:1fr}
+ .visit .img{min-height:0;aspect-ratio:3/2}
+ .bebe-row{grid-template-columns:1fr;gap:24px}
+ .modal .foto img{height:auto;max-height:62vh;object-fit:contain}
+ .age .ph{border-radius:44px 44px 14px 14px}
 }
 @media (prefers-reduced-motion:reduce){canvas#particulas{display:none}*{scroll-behavior:auto}}
