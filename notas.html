@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas del proyecto · Web de Peque's</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logos/11_final_avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+body{background:var(--crema)}
+.doc{max-width:760px;margin:0 auto;padding:40px 22px 90px;font-size:17px}
+.doc header{position:static;background:none;border:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.doc header img{height:54px}
+.doc h1{font-size:clamp(38px,7vw,58px);line-height:1.02;letter-spacing:-.02em;margin:6px 0 16px}
+.doc h1 em{font-style:italic;color:var(--acento)}
+.doc h2{font-size:30px;margin:46px 0 12px;line-height:1.1}
+.doc h2 small{display:block;font:500 12px "DM Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--acento);margin-bottom:6px}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{margin:0 0 14px 22px}.doc li{margin:6px 0}
+.lead{font-size:20px;line-height:1.5}
+.caja{background:#fff;border-radius:18px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 10px #0000000d}
+.caja.amarilla{background:#FFF6C9}.caja.rosa{background:var(--rosaClaro)}.caja.verde{background:var(--salviaClaro)}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 16px;background:#fff;border-radius:14px;overflow:hidden}
+.doc th{text-align:left;background:var(--noche);color:var(--crema);font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em}
+.doc td{padding:10px 12px;border-bottom:1px solid #eee4d4;vertical-align:top}
+.chk{list-style:none;margin-left:0!important}.chk li{padding-left:30px;position:relative}.chk li:before{content:"☐";position:absolute;left:0;top:-1px;font-size:20px}
+.temas-prev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.temas-prev a{border:1.5px solid var(--noche);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500;background:#fff}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.indice a{font-size:14px;border-bottom:1.5px solid var(--acento)}
+.firma{margin-top:50px;padding-top:20px;border-top:1px solid #e3d9c8;font-size:14px;color:var(--gris)}
+@media (max-width:600px){.doc{font-size:16px}.doc h2{font-size:26px}.doc table{font-size:14px}.doc td,.doc th{padding:8px}}
+</style>
+</head>
+<body>
+<div class="topbar" id="barra">Notas del proyecto · Borrador de la web de Peque's</div>
+<main class="doc">
+ <header><a href="index.html"><img src="assets/logos/11_final_principal.svg" alt="Peque's"></a><a class="btn btn-dark" href="index.html" style="padding:10px 18px;font-size:14px">Ver la web →</a></header>
+
+ <span class="eyebrow" style="color:var(--acento)">Notas para Peque's · Diciembre 2026</span>
+ <h1>Tu web, <em>explicada</em> paso a paso</h1>
+ <p class="lead">Esta es una primera versión de la web de Peque's para que la veas, la pruebes desde el móvil y nos digas qué te gusta y qué cambiarías. Todavía no es la web definitiva: no se vende nada y los pedidos solo llegan como mensaje de WhatsApp.</p>
+ <div class="indice"><a href="#como">Cómo funciona</a><a href="#temporadas">Temporadas</a><a href="#necesitamos">Lo que necesitamos</a><a href="#siguientes">Próximos pasos</a><a href="#tallas">Guía de tallas</a></div>
+
+ <h2 id="como"><small>1 · El escaparate</small>Cómo funciona</h2>
+ <p>La web es un <b>escaparate</b>: enseña lo que hay en la tienda y deja que las familias preparen su pedido desde el móvil.</p>
+ <ol>
+  <li>La clienta toca una prenda del escaparate.</li>
+  <li>Elige el <b>color</b> (la foto cambia), la <b>talla</b> y la cantidad. Las tallas agotadas aparecen tachadas.</li>
+  <li>Puede escribir una <b>nota</b> en cada prenda: «es para el 8 de mayo», «el bajo 2 cm más corto», «fajín en salvia»…</li>
+  <li>Todo se guarda en <b>«Mi pedido»</b>, donde puede poner su nombre, la fecha del evento y notas generales.</li>
+  <li>Al pulsar <b>«Enviar pedido por WhatsApp»</b>, te llega a ti un mensaje con todo ordenado. Tú confirmas disponibilidad, precio y cuándo pasar a recogerlo o probarlo.</li>
+ </ol>
+ <div class="caja amarilla"><b>📝 Notas dentro de la web.</b> En la esquina inferior izquierda hay un panel de «Borrador». Si pulsas <b>«Mostrar notas en la página»</b> aparecen notas amarillas que explican cada parte. Ese panel desaparece en la web definitiva.</div>
+ <div class="caja"><b>¿Por qué WhatsApp y no pago online?</b> Porque en comunión y ceremonia casi todas las familias quieren probar, preguntar y ajustar. Así recibes pedidos ya preparados sin cambiar tu forma de trabajar. Más adelante se puede añadir el pago online para accesorios y regalos.</div>
+
+ <h2 id="temporadas"><small>2 · Como hace Google</small>Una cara para cada temporada</h2>
+ <p>La portada cambia sola según la fecha: textos, colores, la barra de arriba y una pequeña animación (nieve, flores, hojas…). Puedes verlas todas ahora:</p>
+ <table>
+  <tr><th>Temporada</th><th>Fechas</th><th>Qué destaca</th></tr>
+  <tr><td>🎄 Navidad</td><td>1 dic – 6 ene</td><td>Regalos de Navidad y Reyes, nieve y guirnalda</td></tr>
+  <tr><td>❄ Invierno</td><td>7 ene – 28 feb</td><td>Rebajas y primeras citas para la comunión</td></tr>
+  <tr><td>🌸 Primavera</td><td>1 mar – 31 may</td><td>Temporada de comuniones, pétalos rosas</td></tr>
+  <tr><td>☀ Verano</td><td>1 jun – 31 ago</td><td>Bodas, bautizos y ceremonias de verano</td></tr>
+  <tr><td>🍂 Otoño</td><td>1 sep – 30 nov</td><td>Vuelta al cole y novedades</td></tr>
+ </table>
+ <div class="temas-prev"><a href="index.html?tema=navidad">Ver Navidad</a><a href="index.html?tema=invierno">Ver invierno</a><a href="index.html?tema=primavera">Ver primavera</a><a href="index.html?tema=verano">Ver verano</a><a href="index.html?tema=otono">Ver otoño</a></div>
+ <p style="margin-top:14px">También se pueden añadir fechas especiales (rebajas, Día de la Madre, Black Friday) con su propio mensaje.</p>
+
+ <h2 id="necesitamos"><small>3 · Para terminarla</small>Lo que necesitamos de ti</h2>
+ <ul class="chk">
+  <li><b>Horario</b> exacto, festivos y si abres algún domingo en temporada.</li>
+  <li><b>Teléfono principal</b>: hemos puesto el 630 20 10 72 para llamadas y WhatsApp. ¿Es correcto?</li>
+  <li><b>Productos y tallas reales</b> que quieres enseñar, y si quieres mostrar precios o «consultar en tienda».</li>
+  <li><b>Permiso de las marcas</b> (Eva Martínez, Club Cadete, Novadrina, Montecelo) para usar sus fotos y vídeos en la web.</li>
+  <li><b>Servicios</b> que ofreces: cita de prueba, arreglos, señal para encargos, envoltorio de regalo.</li>
+  <li><b>Política de cambios</b>: plazo, vale o devolución, y qué pasa en rebajas. Saldrá en la web y en el ticket.</li>
+  <li><b>Fotos tuyas</b>: fachada, interior y escaparate con el rótulo nuevo.</li>
+ </ul>
+
+ <h2 id="siguientes"><small>4 · Calendario</small>Próximos pasos</h2>
+ <table>
+  <tr><th>Cuándo</th><th>Qué</th></tr>
+  <tr><td><b>Semana 1</b></td><td>Datos únicos, ficha de Google, dominio y correo</td></tr>
+  <tr><td><b>Semana 2</b></td><td>Diseño de la web con la imagen nueva (esta versión)</td></tr>
+  <tr><td><b>Semana 3</b></td><td>Campaña de comunión 2027 y rutina de contenido</td></tr>
+  <tr><td><b>Después</b></td><td>Redes sociales: Instagram nuevo y Facebook actualizado</td></tr>
+ </table>
+ <div class="caja verde"><b>Dominio:</b> pequesciudadreal.es y pequesciudadreal.com estaban libres el 14 de diciembre de 2026. Registrar los dos cuesta unos <b>20–25 € el primer año</b> y <b>25–35 € al año</b> después (IVA incluido, según el proveedor). Cuando lo tengas, la web pasará de esta dirección de prueba a <b>pequesciudadreal.es</b>.</div>
+
+ <h2 id="tallas"><small>5 · Orientativa</small>Guía de tallas</h2>
+ <p>Medidas aproximadas. Cada marca tiene su propia tabla, así que en tienda te ayudamos a acertar.</p>
+ <table>
+  <tr><th>Talla</th><th>Edad</th><th>Altura</th></tr>
+  <tr><td>2</td><td>2 años</td><td>86–92 cm</td></tr><tr><td>4</td><td>4 años</td><td>98–104 cm</td></tr>
+  <tr><td>6</td><td>6 años</td><td>110–116 cm</td></tr><tr><td>8</td><td>8 años</td><td>122–128 cm</td></tr>
+  <tr><td>9–10</td><td>9–10 años</td><td>134–140 cm</td></tr><tr><td>12</td><td>12 años</td><td>146–152 cm</td></tr>
+  <tr><td>14</td><td>14 años</td><td>158–164 cm</td></tr><tr><td>16–18</td><td>16–18 años</td><td>164–176 cm</td></tr>
+ </table>
+
+ <div class="firma">Borrador preparado para Peque's Moda Infantil · Plaza Mayor 21, Local 4 · Ciudad Real. Las fotos son de las marcas que vende la tienda y se usan solo en esta prueba.</div>
+</main>
+<script src="assets/temas.js"></script>
+<script>document.body.dataset.tema = temaActual();</script>
+</body>
+</html>
