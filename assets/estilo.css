@@ -679,3 +679,20 @@ footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
  .fx-hero .eyebrow{display:none}
  .fx-hero .ctas .btn-line-light{padding:11px 18px}
 }
+
+/* Mapa de «Cómo llegar»: dibujo propio; Google solo se carga al pulsar el botón (assets/mapa.js) */
+.visit .mapa{position:relative;min-height:480px;background:#f0ebe1;overflow:hidden}
+.mapa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.mapa-pin b{background:#fff;color:#22304A;font-size:15px;line-height:1;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mapa-pin svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.mapa-pie{position:absolute;left:14px;right:14px;bottom:30px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.mapa-ver{font:inherit;font-size:15px;font-weight:600;color:#22304A;background:#fff;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.mapa-ver:hover{background:#f6f1e8}
+.mapa-ver:focus-visible,.mapa-pin:focus-visible{outline:3px solid #22304A;outline-offset:2px}
+.mapa-pie small{background:rgba(255,255,255,.92);color:#444;font-size:12px;line-height:1.35;padding:4px 10px;border-radius:8px}
+.mapa-pie small a{color:inherit;text-decoration:underline}
+.mapa-credito{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);color:#444;font-size:11px;padding:3px 7px;text-decoration:none}
+.mapa.viva .mapa-pie,.mapa.viva .mapa-pin,.mapa.viva .mapa-credito{display:none}
+@media (max-width:900px){.visit .mapa{min-height:400px}}

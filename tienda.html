@@ -112,9 +112,14 @@
     <span class="eyebrow" style="opacity:.7">Ven a vernos</span>
     <h2 style="margin-top:14px">En plena <em>Plaza Mayor</em> de Ciudad Real</h2>
     <dl><dt>Dirección</dt><dd>Plaza Mayor, 21, Local 4<br>13001 Ciudad Real</dd><dt>Teléfono</dt><dd>630 20 10 72 · WhatsApp</dd><dt>Horario</dt><dd>Lunes a viernes<br>10:30–14:00 · 17:30–20:30<br>Sábado: 10:30–14:00</dd></dl>
-    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+21+Ciudad+Real">Cómo llegar</a><a class="btn btn-line-light" target="_blank" rel="noopener" href="https://wa.me/34630201072">Escríbenos</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.9854825,-3.9282843">Cómo llegar</a><a class="btn btn-line-light" target="_blank" rel="noopener" href="https://wa.me/34630201072">Escríbenos</a></div>
    </div>
-   <div class="img"><img src="assets/img/em-trio-puerta.jpg" alt="" loading="lazy"></div>
+   <div class="mapa" id="mapa">
+    <img src="assets/img/mapa-peques.webp" width="1600" height="1200" alt="Mapa de la Plaza Mayor de Ciudad Real con la tienda Peque's en el número 21" loading="lazy">
+    <a class="mapa-pin" target="_blank" rel="noopener" href="https://www.google.com/maps?cid=13401246125194662417" aria-label="Abrir la ficha de Peque's en Google Maps"><b>Peque's</b><svg viewBox="0 0 24 32" width="36" height="48" aria-hidden="true"><path fill="#EA4335" stroke="#fff" stroke-width="1.2" d="M12 1C5.9 1 1 5.9 1 12c0 8 11 19 11 19s11-11 11-19C23 5.9 18.1 1 12 1z"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg></a>
+    <div class="mapa-pie"><button type="button" class="mapa-ver" id="mapaVer">Mover y ampliar el mapa</button><small>Se abre con Google Maps, que puede usar cookies. <a href="cookies.html">Más información</a></small></div>
+    <a class="mapa-credito" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+   </div>
   </div>
  </div>
 </section>
@@ -169,7 +174,7 @@
    <div><img src="assets/logos/peques-blanco.svg" alt="Peque's Moda Infantil" style="height:96px;width:auto;margin:-4px 0 12px -4px"><p style="opacity:.8;max-width:300px">Moda infantil, comunión y ceremonia de 0 a 16 años. Plaza Mayor, 21, Local 4, 13001 Ciudad Real.</p><p class="pie-aviso">Los pedidos por WhatsApp son solo para reservas o preguntas. La recogida es siempre en la tienda.</p></div>
    <div><h6>Comprar</h6><ul><li><a href="comunion-ciudad-real.html">Comunión en Ciudad Real</a></li><li data-ofertas><a href="index.html">Rebajas de Navidad</a></li><li><a href="rebajas.html">Rebajas</a></li><li><a href="tienda.html?cat=comunion-nina#catalogo" data-filtro="comunion-nina">Comunión niña</a></li><li><a href="tienda.html?cat=comunion-nino#catalogo" data-filtro="comunion-nino">Comunión niño</a></li><li><a href="tienda.html?cat=ceremonia#catalogo" data-filtro="ceremonia">Ceremonia</a></li><li><a href="tienda.html?cat=accesorios#catalogo" data-filtro="accesorios">Accesorios</a></li><li><a href="tienda.html?cat=bebe#catalogo" data-filtro="bebe">Bebé</a></li><li><a href="tienda.html?cat=regalos#catalogo" data-filtro="regalos">Regalos</a></li><li><a href="tienda.html#catalogo">Todo el escaparate</a></li></ul></div>
    <div><h6>Ayuda</h6><ul data-seo-pie><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="guia-tallas.html">Guía de tallas</a></li><li><a target="_blank" rel="noopener" href="https://wa.me/34630201072?text=Hola%20Peque%27s%2C%20quer%C3%ADa%20hacer%20un%20encargo%20de%20comuni%C3%B3n.">Encargos de comunión</a></li><li><a href="tienda.html?pedido=1">Mi pedido</a></li><li><a href="#suscribete">Suscríbete a novedades</a></li></ul></div>
-   <div><h6>Contacto</h6><ul><li><a target="_blank" rel="noopener" href="https://wa.me/34630201072">WhatsApp 630 20 10 72</a></li><li><a href="tel:+34630201072">Llamar</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza+Mayor+21+Ciudad+Real">Cómo llegar</a></li></ul></div>
+   <div><h6>Contacto</h6><ul><li><a target="_blank" rel="noopener" href="https://wa.me/34630201072">WhatsApp 630 20 10 72</a></li><li><a href="tel:+34630201072">Llamar</a></li><li><a href="tienda.html#visita">Cómo llegar</a></li></ul></div>
   </div>
   <div class="pie-final">
    <div class="redes-pie" id="redes"></div>
@@ -188,6 +193,7 @@
 <script src="assets/temas.js"></script>
 <script src="assets/ofertas.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/mapa.js"></script>
 <script src="assets/comun.js"></script>
 </body>
 </html>
