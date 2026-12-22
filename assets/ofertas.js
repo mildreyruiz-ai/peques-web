@@ -9,7 +9,7 @@ const CAMPANA = {
   titulo: "¡Comienzan las <em>rebajas de Navidad</em>!",
   texto: "Hasta -50 % para todas las edades, de bebé a 12 años. Tallas únicas: ¡no te quedes sin la tuya!",
   sello: ["Hasta", "-50%", "rebajas"],
-  cinta: ["Ropa de temporada hasta -50 %", "Vestidos de comunión en rebaja", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
+  cinta: ["Ropa de temporada hasta -50 %", "Vestidos de comunión en rebajas", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
   condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
 };
 
