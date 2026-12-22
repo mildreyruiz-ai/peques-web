@@ -531,3 +531,24 @@ html.anim body[data-tema="atelier"] .revela{transform:translateY(14px)}
  *,*:before,*:after{animation:none!important;transition:none!important}
  .progreso{display:none}
 }
+
+/* ===== Contacto directo: teléfono y WhatsApp siempre a mano ===== */
+.hd .right .wa-hd{display:none;width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;place-items:center}
+.barra-movil{display:none}
+@media (max-width:900px){
+ .hd .right{gap:8px}
+ .hd .right .tel-hd{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--noche);font-size:17px}
+ .hd .right .wa-hd{display:grid}
+ .wa{display:none}
+ .barra-movil{display:grid;grid-template-columns:1fr 2.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(247,241,232,.96);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(20,26,40,.12)}
+ .barra-movil a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:10px 12px;font-weight:600;font-size:15px;line-height:1.1}
+ .barra-movil .bm-tel{background:var(--noche);color:var(--crema)}
+ .barra-movil .bm-wa{background:#25D366;color:#fff}
+ .barra-movil .bm-wa small{display:block;font-size:11.5px;font-weight:500;opacity:.92}
+ body{padding-bottom:72px}
+ .toast{bottom:86px}
+ .cajon,.capa{z-index:95}
+}
+body[data-tema="navidad"] .barra-movil .bm-tel{background:var(--nav-rojo2)}
+@media (max-width:900px){body[data-tema="navidad"] .hd .logo:after{right:-12px;top:-4px;font-size:13px}}
+footer .pie-aviso{opacity:.75;max-width:300px;font-size:13px;margin-top:10px}

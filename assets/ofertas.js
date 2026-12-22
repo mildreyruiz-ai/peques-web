@@ -9,8 +9,8 @@ const CAMPANA = {
   titulo: "Rebajas de <em>Navidad</em>",
   texto: "Abrigos, anoraks y ropa de invierno hasta un 50 % más barata. Para que lleguen abrigados a la cabalgata, y con el regalo envuelto gratis.",
   sello: ["Hasta", "-50%", "rebajas"],
-  cinta: ["Abrigos y anoraks hasta -50 %", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor 21 · Ciudad Real", "Reserva por WhatsApp"],
-  condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor 21. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
+  cinta: ["Abrigos y anoraks hasta -50 %", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
+  condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
 };
 
 // Abrigos destacados en la portada (fotos de la tienda, 21/12/2026).
