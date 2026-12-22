@@ -28,7 +28,7 @@
 .r-card .ph img{transition:transform .5s}.r-card:hover .ph img{transform:scale(1.03)}
 .r-card .dto,.r-ficha .dto{position:absolute;top:12px;right:12px;background:#B3243A;color:#fff;font-weight:700;font-size:16px;line-height:1;padding:9px 12px;border-radius:99px}
 .r-card h3{font-size:20px;line-height:1.2;margin:14px 0 4px}
-.r-card .r-talla{font-size:14px;color:#4b5563}
+.r-card .r-talla{font-size:14px;font-weight:600;color:#22304A}
 .r-precio{display:block;margin-top:6px;font-size:15px}
 .r-precio b{font-size:20px;font-weight:700;color:#A3202E;margin-right:6px;font-variant-numeric:tabular-nums}
 .r-precio s{color:#5b6472}
@@ -45,6 +45,8 @@
 .r-ficha dl{display:grid;grid-template-columns:80px 1fr;gap:6px 12px;margin-top:18px;font-size:15px}
 .r-ficha dt{color:#5b6472}
 .r-ficha .lb{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:10px}
+.r-unicos{margin:-8px 0 22px;font-size:16px;color:#4b5563}
+.r-ficha .r-quedan{margin:10px 0 0;font-size:14px;color:#4b5563}
 .r-ficha .lb a{font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .r-ficha .opt label.lb{text-transform:none;letter-spacing:0}
 .r-ficha .info>.btn{width:100%;margin-top:10px}
