@@ -710,3 +710,5 @@ footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
 .wa{font-weight:700;font-size:16px}
 .barra-movil .bm-wa{font-weight:700;font-size:16px}
 @media (max-width:900px){.abrigos.comunion .dto{font-size:15px}.abrigos.comunion .precios s,.abrigos.comunion .precios del{white-space:nowrap}}
+/* Portada: sin botón flotante de WhatsApp en ordenador; en el móvil está la barra de abajo */
+body.portada .wa{display:none}
