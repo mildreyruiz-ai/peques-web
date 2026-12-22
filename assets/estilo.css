@@ -357,7 +357,7 @@ body[data-tema="navidad"] .topbar{background:var(--nav-rojo)}
 /* ofertas alternas */
 .oferta.rojo .dto{background:var(--nav-rojo2)}.oferta.verde .dto{background:var(--nav-verde2)}
 .oferta.rojo{border-top:6px solid var(--nav-rojo2)}.oferta.verde{border-top:6px solid var(--nav-verde2)}
-.fx-rojo .condiciones{color:rgba(251,243,228,.8)}
+.fx-rojo .condiciones,.fx-verde .condiciones{color:rgba(251,243,228,.85)}
 .fx-rojo .oferta h3,.fx-rojo .oferta{color:var(--noche)}
 /* ventajas alternas */
 .ventaja.rojo{background:var(--nav-rojo2);color:#fff}.ventaja.verde{background:var(--nav-verde2);color:#fff}
