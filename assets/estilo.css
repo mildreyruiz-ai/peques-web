@@ -633,3 +633,21 @@ footer .pie-final .legal a{text-decoration:none}
 footer .pie-final .legal a:hover{text-decoration:underline}
 footer .credit{font-size:13px;opacity:.8}
 footer .credit a{color:inherit;text-decoration:underline}
+/* ===== Pie en rojo terracota (en todas las páginas y temporadas) ===== */
+:root{--terracota:#A84B36;--terracota2:#93402D}
+footer,body[data-tema="navidad"] footer,body[data-tema="atelier"] footer{background:var(--terracota);color:#F7F1E8}
+footer h6{opacity:.85}
+footer .legal,footer .pie-final{opacity:1}
+footer .pie-final{border-top-color:rgba(247,241,232,.28)}
+footer .suscribe{background:rgba(0,0,0,.12);border-color:rgba(247,241,232,.22)}
+footer .suscribe p,footer .sus-ok{opacity:1}
+footer .sus-fila input{border-color:transparent}
+footer .suscribe .btn{background:#22304A;border-color:#22304A;color:#F7F1E8}
+footer .sus-form.ok .sus-msg{color:#fff;font-weight:600}
+footer .sus-form.mal .sus-msg{color:#FFE3A3;font-weight:600}
+footer .sus-fila input:focus,footer .sus-ok input:focus-visible{outline-color:#F3BE4A}
+footer .sus-ok input{accent-color:#22304A}
+footer .soc:hover svg,body[data-tema="atelier"] footer .soc:hover svg{color:#F3BE4A}
+footer .credit{opacity:.9}
+body[data-tema="navidad"] footer .guirnalda,footer .guirnalda{opacity:1}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
