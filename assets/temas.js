@@ -14,12 +14,12 @@ const TEMAS = {
   },
   invierno: {
     nombre: "Invierno", desde: "01-07", hasta: "02-28",
-    barra: "Rebajas de invierno · Reserva ya tu cita para la comunión 2027",
+    barra: "Rebajas de invierno · Ya está aquí la comunión 2027: ven a verla",
     antetitulo: "Invierno · Comunión 2027",
     titulo: "Empieza a soñar<br><em>su gran día</em>",
-    texto: "Ya han llegado las colecciones de comunión. Reserva tu cita y te preparamos los modelos de su talla.",
+    texto: "Ya han llegado las colecciones de comunión. Ven a verlas cuando quieras y te ayudamos a elegir su talla.",
     boton: "Ver comunión 2027", filtro: "comunion-nina",
-    sello: ["Cita", "previa", "comunión"],
+    sello: ["Comunión", "2027", "ya en tienda"],
     particulas: ["❄", "·"], color: "rgba(255,255,255,.75)", cantidad: 26, caida: .6
   },
   primavera: {
@@ -44,7 +44,7 @@ const TEMAS = {
   },
   otono: {
     nombre: "Otoño", desde: "09-01", hasta: "11-30",
-    barra: "🍂 Vuelta al cole · Novedades de otoño · Primeras citas para la comunión 2027",
+    barra: "🍂 Vuelta al cole · Novedades de otoño · Primeras novedades de comunión 2027",
     antetitulo: "Otoño en Peque's",
     titulo: "Tonos cálidos<br><em>para la nueva estación</em>",
     texto: "Lo nuevo de otoño para el día a día y las primeras ceremonias de la temporada.",
