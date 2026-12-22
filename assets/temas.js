@@ -6,7 +6,7 @@ const TEMAS = {
     barra: "🎄 Rebajas de Navidad · Abrigos hasta -50 % · Envolvemos tus regalos gratis · Plaza Mayor, 21, Local 4, 13001 Ciudad Real",
     antetitulo: "Navidad en Peque's",
     titulo: "Abrigados<br><em>para las fiestas</em>",
-    texto: "Rebajas de hasta el 50 % en abrigos y anoraks, ropa para las cenas de Navidad y detalles para Reyes. De 0 a 18 años.",
+    texto: "Rebajas de hasta el 50 % en abrigos y anoraks, ropa para las cenas de Navidad y detalles para Reyes. De 0 a 16 años.",
     boton: "Ver ideas de regalo", filtro: "regalos",
     sello: ["Rebajas", "-50%", "hasta Reyes"],
     imagen: "navidad-ninos-abrigos-md.webp", imagenMovil: "navidad-ninos-abrigos-movil.webp",
@@ -27,7 +27,7 @@ const TEMAS = {
     barra: "Temporada de comuniones · Ajustes a medida · Te asesoramos por WhatsApp",
     antetitulo: "Colección Comunión 2027",
     titulo: "Vestimos sus<br><em>grandes momentos</em>",
-    texto: "Comunión, ceremonia y moda infantil de 0 a 18 años, elegida con mimo en el corazón de Ciudad Real.",
+    texto: "Comunión, ceremonia y moda infantil de 0 a 16 años, elegida con mimo en el corazón de Ciudad Real.",
     boton: "Ver colección", filtro: "comunion-nina",
     sello: ["Tu tienda en la", "Plaza Mayor", "Ciudad Real"],
     particulas: ["✿", "❀", "•"], color: "rgba(242,212,207,.95)", cantidad: 30, caida: .7
@@ -39,7 +39,7 @@ const TEMAS = {
     titulo: "Bodas, bautizos<br><em>y tardes de verano</em>",
     texto: "Lino, batista y colores frescos para las celebraciones de verano.",
     boton: "Ver ceremonia", filtro: "ceremonia",
-    sello: ["Ceremonia", "de verano", "0 a 18 años"],
+    sello: ["Ceremonia", "de verano", "0 a 16 años"],
     particulas: ["✦", "·"], color: "rgba(243,190,74,.9)", cantidad: 22, caida: -.3
   },
   otono: {
