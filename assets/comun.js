@@ -80,3 +80,26 @@ function contarToque(tipo) {
   const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
   if (a) contarToque(a.id === "rCompartir" ? "compartir" : "pregunta");
 }));
+
+// Compartir por Messenger. En el móvil abre la aplicación con el enlace puesto. En el ordenador, Facebook
+// solo deja rellenar el mensaje a quien tiene una aplicación registrada: copiamos el enlace y abrimos los chats.
+function copiarTexto(t) {
+  const c = document.createElement("textarea");
+  c.value = t; c.readOnly = true; c.style.cssText = "position:fixed;top:0;opacity:0";
+  document.body.appendChild(c); c.select(); c.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  c.remove(); return ok;
+}
+(() => {
+  const m = document.getElementById("rMessenger"), aviso = document.getElementById("rCopiado");
+  if (!m) return;
+  m.addEventListener("click", (e) => {
+    const enlace = m.dataset.enlace, ok = copiarTexto(enlace);
+    const movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    contarToque("messenger");
+    aviso.textContent = !ok ? "Copia este enlace y pégalo en el chat: " + enlace
+      : movil ? "Enlace copiado. Si Messenger no se abre, pégalo tú en el chat."
+      : "Enlace copiado. Elige el chat en Messenger y pégalo con Ctrl + V (Cmd + V en Mac).";
+    if (movil) { e.preventDefault(); location.href = "fb-messenger://share/?link=" + encodeURIComponent(enlace); }
+  });
+})();

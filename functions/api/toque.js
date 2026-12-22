@@ -1,7 +1,7 @@
-// POST /api/toque · suma un toque en un enlace de WhatsApp.
+// POST /api/toque · suma un toque en un botón de WhatsApp o Messenger.
 // Solo guarda día, tipo, página y cuántos: nada que identifique a la persona.
 // Para verlo: Cloudflare > D1 > peques-suscriptores > SELECT * FROM toques ORDER BY dia DESC, n DESC;
-const TIPOS = ["pregunta", "pedido", "compartir"];
+const TIPOS = ["pregunta", "pedido", "compartir", "messenger"];
 const PAGINA = /^\/(?:rebaja\/[a-z0-9-]{1,50}|[a-z0-9-]{0,40})$/;
 const nada = (estado = 204) => new Response(null, { status: estado, headers: { "cache-control": "no-store" } });
 

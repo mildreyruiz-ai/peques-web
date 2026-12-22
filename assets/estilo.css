@@ -702,7 +702,9 @@ footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
 .abrigos.comunion .ph{padding:0;overflow:visible}.abrigos.comunion .ph img{width:100%;height:100%;object-fit:cover;border-radius:16px;filter:none}
 .abrigo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:900px){.abrigos.comunion{grid-template-columns:1fr 1fr}}
-.btn-compartir{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.compartir{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:18px}
+.compartir p{grid-column:1/-1;margin:0;font-weight:700;font-size:15px}.compartir .btn{width:100%;margin:0;text-align:center;justify-content:center}
+.compartir .copiado{font-weight:500}.compartir .copiado:empty{display:none}
 /* WhatsApp legible: texto oscuro sobre el verde de la marca (contraste 7:1 o más) */
 .wa,.barra-movil .bm-wa,.hd .right .wa-hd{color:#0A2A18}
 .wa{font-weight:700;font-size:16px}
