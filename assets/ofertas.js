@@ -9,19 +9,19 @@ const CAMPANA = {
   titulo: "¡Comienzan las <em>rebajas de Navidad</em>!",
   texto: "Hasta -50 % para todas las edades, de bebé a 12 años. Tallas únicas: ¡no te quedes sin la tuya!",
   sello: ["Hasta", "-50%", "rebajas"],
-  cinta: ["Abrigos y anoraks hasta -50 %", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
+  cinta: ["Ropa de temporada hasta -50 %", "Vestidos de comunión en rebaja", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
   condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
 };
 
-// Abrigos destacados en la portada (fotos de la tienda, 21/12/2026).
+// Prendas destacadas en la portada (fotos de la tienda, 21/12/2026).
 // "enlace" = ficha de la prenda (la crea la página de rebajas); si está vacío, lleva a rebajas.html.
 // "precio", "antes" y "talla" se muestran si se rellenan.
 const DESTACADOS = [
   { nombre: "Trenca de paño granate", img: "reb-trenca-granate.webp", descuento: "-50%", enlace: "rebaja/trenca-granate.html", precio: "37,95 €", antes: "75,90 €", talla: "10 años" },
   { nombre: "Abrigo borrego camel", img: "reb-abrigo-borrego-camel.webp", descuento: "-50%", enlace: "rebaja/abrigo-borrego-camel.html", precio: "28,45 €", antes: "56,90 €", talla: "12 años" },
   { nombre: "Anorak granate con flores", img: "reb-anorak-granate-flores.webp", descuento: "-50%", enlace: "rebaja/anorak-granate-flores.html", precio: "29,95 €", antes: "59,90 €", talla: "6 y 9 meses" },
-  { nombre: "Plumas rosa con lazo", img: "reb-plumas-rosa-lazo.webp", descuento: "-50%", enlace: "rebaja/plumas-rosa-lazo.html", precio: "37,95 €", antes: "75,90 €", talla: "5 años" },
-  { nombre: "Anorak fucsia reversible", img: "reb-anorak-fucsia-reversible.webp", descuento: "-50%", enlace: "rebaja/anorak-fucsia-reversible.html", precio: "32,95 €", antes: "65,90 €", talla: "8 años" },
+  { nombre: "Conjunto de blusa y short", img: "reb-conjunto-cuadros.webp", descuento: "-50%", enlace: "rebaja/conjunto-cuadros.html", precio: "29,95 €", antes: "59,90 €", talla: "12 años" },
+  { nombre: "Pantalón rojo de cuadros", img: "reb-pantalon-rojo-cuadros.webp", descuento: "-50%", enlace: "rebaja/pantalon-rojo-cuadros.html", precio: "16,95 €", antes: "33,90 €", talla: "10 años" },
   { nombre: "Anorak marino de niño", img: "reb-anorak-marino-nino.webp", descuento: "-50%", enlace: "rebaja/anorak-marino-nino.html", precio: "38,45 €", antes: "76,90 €", talla: "24 y 36 meses" }
 ];
 const PAGINA_REBAJAS = "rebajas.html";

@@ -353,7 +353,7 @@ body[data-tema="navidad"] .topbar{background:var(--nav-rojo)}
 .abrigo .dto{position:absolute;top:-10px;right:-8px;background:var(--nav-oro);color:#2a1d05;font-family:Fraunces,serif;font-weight:600;font-size:22px;padding:9px 11px;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;transform:rotate(10deg);box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .abrigo h3{font-size:19px;line-height:1.15;margin:14px 2px 4px}
 .abrigo .precios{font-size:14px;opacity:.92;margin:0 2px}.abrigo .precios b{font-size:18px}.abrigo .precios s{opacity:.7;margin-left:6px}
-.ver-todo{text-align:center;margin-top:34px}
+.ver-todo{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
 /* ofertas alternas */
 .oferta.rojo .dto{background:var(--nav-rojo2)}.oferta.verde .dto{background:var(--nav-verde2)}
 .oferta.rojo{border-top:6px solid var(--nav-rojo2)}.oferta.verde{border-top:6px solid var(--nav-verde2)}

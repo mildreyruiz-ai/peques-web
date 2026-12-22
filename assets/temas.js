@@ -3,10 +3,10 @@
 const TEMAS = {
   navidad: {
     nombre: "Navidad", desde: "12-01", hasta: "01-06",
-    barra: "🎄 Rebajas de Navidad · Abrigos hasta -50 % · Envolvemos tus regalos gratis · Plaza Mayor, 21, Local 4, 13001 Ciudad Real",
+    barra: "🎄 Rebajas de Navidad hasta -50 % · Envolvemos tus regalos gratis · Plaza Mayor, 21, Local 4, 13001 Ciudad Real",
     antetitulo: "Navidad en Peque's",
     titulo: "Abrigados<br><em>para las fiestas</em>",
-    texto: "Rebajas de hasta el 50 % en abrigos y anoraks, ropa para las cenas de Navidad y detalles para Reyes. De 0 a 16 años.",
+    texto: "Rebajas de hasta el 50 % en ropa de temporada y vestidos de comunión, ropa para las cenas de Navidad y detalles para Reyes. De 0 a 16 años.",
     boton: "Ver ideas de regalo", filtro: "regalos",
     sello: ["Rebajas", "-50%", "hasta Reyes"],
     imagen: "navidad-ninos-abrigos-md.webp", imagenMovil: "navidad-ninos-abrigos-movil.webp",
