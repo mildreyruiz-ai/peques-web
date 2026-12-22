@@ -654,3 +654,4 @@ body[data-tema="navidad"] footer .guirnalda,footer .guirnalda{opacity:1}
 /* Pie en rojo vino de Navidad (Mildrey 22/12) */
 :root{--terracota:#7A1F2B;--terracota2:#651823}
 footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
+.hd .logo img{width:auto}
