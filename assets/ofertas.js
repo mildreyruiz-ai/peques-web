@@ -6,8 +6,8 @@ const CAMPANA = {
   desde: "2026-12-01",
   hasta: "2027-01-06",               // último día de la campaña (incluido)
   fechaReyes: "2027-01-06",
-  titulo: "Rebajas de <em>Navidad</em>",
-  texto: "Abrigos, anoraks y ropa de invierno hasta un 50 % más barata. Para que lleguen abrigados a la cabalgata, y con el regalo envuelto gratis.",
+  titulo: "¡Comienzan las <em>rebajas de Navidad</em>!",
+  texto: "Hasta -50 % para todas las edades, de bebé a 12 años. Tallas únicas: ¡no te quedes sin la tuya!",
   sello: ["Hasta", "-50%", "rebajas"],
   cinta: ["Abrigos y anoraks hasta -50 %", "Envolvemos tus regalos gratis", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
   condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."

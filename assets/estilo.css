@@ -655,3 +655,27 @@ body[data-tema="navidad"] footer .guirnalda,footer .guirnalda{opacity:1}
 :root{--terracota:#7A1F2B;--terracota2:#651823}
 footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
 .hd .logo img{width:auto}
+/* Portada «Comienzan las rebajas» (Mildrey 22/12): gancho y CTA en la primera pantalla */
+.fx-hero .btn-xl{font-size:18px;padding:17px 30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.fx-hero h1{font-size:clamp(44px,5.6vw,88px)}
+@media (max-width:900px){
+ .fx-hero{min-height:calc(100svh - 150px);justify-content:flex-end}
+ .fx-hero picture{position:absolute;inset:0;aspect-ratio:auto;max-height:none;height:100%}
+ .fx-hero picture img{object-position:62% 20%}
+ .fx-hero:after{background:linear-gradient(0deg,rgba(18,52,38,.97) 0%,rgba(18,52,38,.9) 42%,rgba(18,52,38,0) 72%)}
+ .fx-hero .in{margin-top:0;padding-top:0;padding-bottom:22px}
+ .fx-hero h1{font-size:clamp(36px,10.5vw,48px);margin:8px 0 10px;line-height:1}
+ .fx-hero p{font-size:16px;margin:0}
+ .fx-hero .ctas{margin-top:16px;gap:10px}
+ .fx-hero .ctas .btn{width:100%;justify-content:center;text-align:center}
+ .fx-hero .btn-xl{font-size:17px;padding:15px 20px}
+ .fx-hero .cuenta{display:none}
+ .fx-hero .sello{top:14px;bottom:auto;right:12px;width:104px;height:104px}
+ .fx-hero .sello b{font-size:28px}
+ .fx-hero .credito{top:8px;left:12px;right:auto;bottom:auto}
+}
+@media (max-width:900px){
+ .fx-hero{min-height:calc(100svh - 236px)}
+ .fx-hero .eyebrow{display:none}
+ .fx-hero .ctas .btn-line-light{padding:11px 18px}
+}
