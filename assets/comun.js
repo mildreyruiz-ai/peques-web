@@ -29,3 +29,12 @@ const REDES = {
   }
   const y = $("#anio"); if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Animaciones (se cargan desde la misma carpeta que este archivo)
+(function () {
+  const yo = document.currentScript && document.currentScript.src;
+  if (!yo) return;
+  const s = document.createElement("script");
+  s.src = yo.replace(/comun\.js(\?.*)?$/, "animaciones.js"); s.defer = true;
+  document.body.appendChild(s);
+})();

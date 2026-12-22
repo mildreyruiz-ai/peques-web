@@ -453,3 +453,81 @@ body[data-tema="atelier"] .guirnalda{display:none}
 .abrigo .ph img{width:100%;height:100%;object-fit:cover;filter:none}
 .abrigo .dto{top:8px;right:8px}
 @media (max-width:900px){.abrigo .dto{top:6px;right:6px}}
+
+/* ===================== ANIMACIONES (animaciones.js) =====================
+   Los estados ocultos solo se aplican con html.anim, que pone el JavaScript:
+   si el JS falla o el usuario pide menos movimiento, todo se ve normal. */
+.progreso{position:fixed;left:0;top:0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acento),var(--sol));pointer-events:none}
+body[data-tema="navidad"] .progreso{background:linear-gradient(90deg,#C8303C 0 25%,#2E6B50 25% 50%,#C8303C 50% 75%,#2E6B50 75%)}
+header{transition:box-shadow .3s,background .3s}
+header .hd,header .hd .logo img,nav.main{transition:height .3s,padding .3s}
+header.compacta{box-shadow:0 6px 24px rgba(20,26,40,.12)}
+header.compacta .hd{height:64px}header.compacta .hd .logo img{height:46px}
+@media (max-width:900px){header.compacta .hd{height:54px}header.compacta .hd .logo img{height:36px}}
+
+/* entrada del hero */
+html.anim .entra{opacity:0;animation:entra .85s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes entra{from{opacity:0;transform:translateY(26px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+html.anim header{animation:baja .6s cubic-bezier(.2,.75,.25,1) both}
+@keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
+html.anim .fx-hero picture img,html.anim .hero .foto-tema img{animation:kenburns 14s ease-out both}
+@keyframes kenburns{from{scale:1.12}to{scale:1}}
+html.anim .sello-anim{animation:sello-pop .9s .55s cubic-bezier(.3,1.6,.4,1) both,sello-swing 4.5s 1.6s ease-in-out infinite}
+@keyframes sello-pop{from{opacity:0;scale:.2;rotate:-40deg}to{opacity:1;scale:1}}
+@keyframes sello-swing{0%,100%{rotate:0deg}50%{rotate:-7deg}}
+
+/* aparición al hacer scroll */
+html.anim .revela{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .75s cubic-bezier(.2,.75,.25,1),transform .75s cubic-bezier(.2,.75,.25,1)}
+html.anim .revela.visto{opacity:1;transform:none}
+html.anim .sec-h.revela h2 em{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size 1s .4s}
+html.anim .sec-h.revela.visto h2 em{background-size:100% 2px}
+
+/* tarjetas: elevación, inclinación 3D y brillo */
+.abrigo,.oferta,.r-card,.ventaja{transform-style:preserve-3d;will-change:transform}
+.oferta,.r-card,.ventaja,.card .ph{transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s}
+.oferta:hover,.ventaja:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,26,40,.16)}
+.card:hover .ph{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,26,40,.14)}
+html.anim .inclina.inclina{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px);transition:transform .12s linear,box-shadow .3s;box-shadow:0 22px 44px rgba(0,0,0,.22)}
+.inclina{position:relative}
+.inclina:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
+.abrigo .dto,.oferta .dto,.r-card .dto{transition:transform .4s cubic-bezier(.3,1.6,.4,1)}
+.abrigo:hover .dto,.oferta:hover .dto,.r-card:hover .dto{transform:rotate(-8deg) scale(1.15)}
+html.anim .revela.visto .dto{animation:dto-pop .6s .25s cubic-bezier(.3,1.6,.4,1) both}
+@keyframes dto-pop{from{scale:0}to{scale:1}}
+.age .ph{transition:transform .4s cubic-bezier(.2,.75,.25,1)}.age:hover .ph{transform:translateY(-8px)}
+
+/* botones: barrido de brillo y pulso */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);z-index:-1;transition:left .6s}
+.btn:hover:after{left:130%}
+.btn:active{transform:scale(.97)}
+html.anim .btn-oro{animation:pulso 2.6s 2s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(233,196,106,.55)}50%{box-shadow:0 0 0 12px rgba(233,196,106,0)}}
+nav.main a{position:relative}
+nav.main a:not(.of):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .3s;transform-origin:0 50%}
+nav.main a:not(.of):hover{text-decoration:none}nav.main a:not(.of):hover:after{transform:scaleX(1)}
+html.anim nav.main a.of{animation:brilla 3s 1.5s ease-in-out infinite}
+@keyframes brilla{0%,100%{box-shadow:0 0 0 0 rgba(200,48,60,.5)}50%{box-shadow:0 0 0 6px rgba(200,48,60,0)}}
+
+/* Mi pedido y WhatsApp */
+.pedido-btn.salta{animation:salta .6s cubic-bezier(.3,1.6,.4,1)}
+@keyframes salta{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}}
+.wa{transition:transform .25s}.wa:hover{transform:translateY(-3px) scale(1.04)}
+.wa.hola{animation:hola 1s ease-in-out}
+@keyframes hola{20%{transform:rotate(-8deg) scale(1.08)}40%{transform:rotate(7deg) scale(1.08)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+
+/* destellos del ratón en el hero */
+.destello{position:absolute;z-index:5;pointer-events:none;color:#FBF3E4;font-size:15px;text-shadow:0 0 8px rgba(255,230,160,.9);animation:destello .9s ease-out forwards;translate:-50% -50%}
+@keyframes destello{to{opacity:0;transform:translate(var(--dx),40px) scale(.3) rotate(90deg)}}
+
+/* imágenes: aparecen con suavidad al cargar */
+html.anim .card .ph img,html.anim .oferta .ph img,html.anim .abrigo .ph img{animation:foto .8s ease both}
+@keyframes foto{from{opacity:0}to{opacity:1}}
+
+/* páginas de información: solo una aparición discreta */
+html.anim body[data-tema="atelier"] .revela{transform:translateY(14px)}
+
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .progreso{display:none}
+}
