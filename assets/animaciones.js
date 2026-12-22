@@ -99,6 +99,7 @@
     const TILT = ".abrigo, .oferta, .r-card, .ventaja";
     body.addEventListener("pointermove", (e) => {
       const c = e.target.closest && e.target.closest(TILT); if (!c) return;
+      if (c.classList.contains("con-lupa")) return;   // con la lupa, la tarjeta se queda quieta
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       c.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg"); c.style.setProperty("--ry", (x * 9).toFixed(2) + "deg");
       c.style.setProperty("--mx", (x + .5) * 100 + "%"); c.style.setProperty("--my", (y + .5) * 100 + "%");

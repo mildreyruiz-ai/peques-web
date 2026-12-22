@@ -42,10 +42,7 @@
   const editando = prev && prev.id === base.id;
   if (editando) { marcar(prev.talla); $("#rNota").value = prev.nota || ""; btn.textContent = "Guardar cambios"; }
 
-  $$(".minis button").forEach((b) => b.addEventListener("click", () => {
-    $("#rFoto").src = b.dataset.f;
-    $$(".minis button").forEach((x) => x.classList.toggle("on", x === b));
-  }));
+  // Las miniaturas de fotos las gestiona lupa.js (galería: cambian de sitio con la principal)
 
   btn.addEventListener("click", () => {
     if (!talla) { $("#rAviso").textContent = "Elige una talla para continuar."; return; }

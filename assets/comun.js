@@ -37,4 +37,7 @@ const REDES = {
   const s = document.createElement("script");
   s.src = yo.replace(/comun\.js(\?.*)?$/, "animaciones.js"); s.defer = true;
   document.body.appendChild(s);
+  const l = document.createElement("script");
+  l.src = yo.replace(/comun\.js(\?.*)?$/, "lupa.js"); l.defer = true;
+  document.body.appendChild(l);
 })();

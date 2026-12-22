@@ -104,6 +104,8 @@
   function pintarFicha() {
     const { p } = sel; const c = p.colores[sel.color];
     $("#mFoto").src = IMG(c.img); $("#mFoto").alt = p.nombre + " · " + c.nombre;
+    // Más fotos del mismo color (conjunto, frente y espalda…): miniaturas que cambian de sitio con la principal
+    $("#mMinis").innerHTML = (c.fotos || []).map((f, i) => `<button type="button" aria-label="Ver foto ${i + 2}"><img src="${IMG(f)}" alt="${esc(p.nombre)} · foto ${i + 2}"></button>`).join("");
     $("#mColorNom").textContent = c.nombre;
     $("#mColores").innerHTML = p.colores.map((x, i) => `<button data-i="${i}" class="${i === sel.color ? "on" : ""}" style="background:${x.hex}" title="${esc(x.nombre)}" aria-label="${esc(x.nombre)}"></button>`).join("");
     const agot = (p.agotadas && p.agotadas[c.nombre]) || [];

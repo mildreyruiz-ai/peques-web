@@ -1,4 +1,6 @@
-// Catálogo de muestra. Cada color apunta a su foto.
+// Catálogo de muestra. Cada color apunta a su foto (img).
+// Si un color tiene más fotos (conjunto, frente y espalda…), ponlas en fotos: ["otra.jpg", …]
+// y saldrán en miniatura junto a la principal.
 // Para añadir un producto: copia un bloque, cambia los datos y las fotos.
 const TALLAS_COMUNION_NINO = ["7", "8", "9", "10", "11", "12", "14"];
 const TALLAS_NINA = ["2", "3", "4", "5", "6", "8", "10", "12"];
@@ -34,8 +36,7 @@ const PRODUCTOS = [
     categoria: "comunion-nino", etiqueta: "Nuevo",
     descripcion: "Almirante blanco con cordón y detalles en verde agua. Corte actual y tejido con caída.",
     colores: [
-      { nombre: "Blanco", hex: "#F6F6F4", img: "nv-azor.jpg" },
-      { nombre: "Blanco (detalle)", hex: "#E9EEF0", img: "nv-azor-retrato.jpg" }
+      { nombre: "Blanco", hex: "#F6F6F4", img: "nv-azor.jpg", fotos: ["nv-azor-retrato.jpg"] }
     ],
     tallas: TALLAS_COMUNION_NINO
   },
@@ -77,8 +78,7 @@ const PRODUCTOS = [
     categoria: "comunion-nina", etiqueta: "Comunión 2027",
     descripcion: "Vestido largo en blanco roto con fajín rosa y bordado en el canesú.",
     colores: [
-      { nombre: "Blanco roto", hex: "#F7F3EA", img: "em-nina-largo.jpg" },
-      { nombre: "Blanco roto (con hermanos)", hex: "#F1E9DD", img: "em-trio-flores.jpg" }
+      { nombre: "Blanco roto", hex: "#F7F3EA", img: "em-nina-largo.jpg", fotos: ["em-trio-flores.jpg"] }
     ],
     tallas: ["7", "8", "9", "10", "11", "12"]
   },

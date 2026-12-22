@@ -552,3 +552,35 @@ html.anim body[data-tema="atelier"] .revela{transform:translateY(14px)}
 body[data-tema="navidad"] .barra-movil .bm-tel{background:var(--nav-rojo2)}
 @media (max-width:900px){body[data-tema="navidad"] .hd .logo:after{right:-12px;top:-4px;font-size:13px}}
 footer .pie-aviso{opacity:.75;max-width:300px;font-size:13px;margin-top:10px}
+/* ===== Lupa ===== */
+.lupa{position:fixed;left:0;top:0;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:9999;
+ background-color:#fff;background-repeat:no-repeat;border:4px solid #fff;
+ box-shadow:0 0 0 2px var(--nav-oro,#E9C46A),0 14px 40px rgba(20,24,40,.35);opacity:0;scale:.6;transition:opacity .15s,scale .18s}
+.lupa.on{opacity:1;scale:1}
+body[data-tema="atelier"] .lupa{box-shadow:0 0 0 2px #22304A,0 14px 40px rgba(20,24,40,.3)}
+@media (hover:hover) and (pointer:fine){.ph img,.r-ficha .grande img,#mFoto{cursor:zoom-in}}
+.lupa-on img{transform:none!important}
+html.anim .con-lupa.con-lupa{transform:none!important}
+.r-ficha .grande::after,.modal .foto::after{content:"🔍 Pasa el ratón para ampliar";position:absolute;left:12px;bottom:12px;
+ background:rgba(255,255,255,.88);color:#22304A;font-size:12.5px;padding:5px 10px;border-radius:99px;pointer-events:none;transition:opacity .2s}
+.r-ficha .grande.lupa-on::after,.modal .foto.lupa-on::after{opacity:0}
+@media (hover:none),(pointer:coarse){.r-ficha .grande::after,.modal .foto::after{content:"🔍 Mantén pulsado para ampliar"}
+ .r-ficha .grande img,#mFoto{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+
+/* ===== Galería: miniaturas a la izquierda de la foto principal ===== */
+.r-ficha .fotos.con-minis{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start}
+.r-ficha .fotos.con-minis .minis{display:flex;flex-direction:column;gap:12px;margin:0}
+.galeria .minis button{display:block;padding:0;border:0;background:var(--crema2,#f3ece2);border-radius:10px;overflow:hidden;cursor:pointer;
+ outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s;box-shadow:0 4px 12px rgba(20,24,40,.12)}
+.galeria .minis button:hover,.galeria .minis button:focus-visible{outline-color:var(--nav-rojo,#A3202E);transform:translateY(-2px)}
+body[data-tema="atelier"] .galeria .minis button:hover{outline-color:#22304A}
+.galeria .minis img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0}
+.modal .foto .minis{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:10px;width:74px;z-index:2}
+.modal .foto .minis:empty{display:none}
+.modal .foto .minis button{border:2px solid #fff}
+@media (max-width:900px){
+ .r-ficha .fotos.con-minis{grid-template-columns:62px 1fr;gap:10px}
+ .r-ficha .fotos.con-minis .minis{gap:8px}
+ .modal .foto .minis{width:56px;left:10px;top:10px;gap:8px}
+}
+.modal .foto .minis img{min-height:0;max-height:none;height:auto;width:100%}

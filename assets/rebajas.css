@@ -38,10 +38,6 @@
 .r-ficha{display:grid;grid-template-columns:1.05fr 1fr;gap:28px 60px;align-items:start;padding-top:28px}
 .r-ficha .migas{grid-column:1/-1;font-size:14px;color:#4b5563}.r-ficha .migas a{text-decoration:underline;text-underline-offset:3px}
 .r-ficha .dto{font-size:20px;padding:12px 16px;top:16px;right:16px}
-.r-ficha .minis{display:flex;gap:12px;margin-top:12px}
-.r-ficha .minis button{width:84px;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:2px}
-.r-ficha .minis button.on{outline-color:var(--noche)}
-.r-ficha .minis img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .r-ficha .info{padding-top:12px;max-width:480px}
 .r-ficha h1{font-size:clamp(34px,3.8vw,52px);line-height:1.06;letter-spacing:-.015em}
 .r-ficha .r-precio{margin:16px 0 18px;font-size:19px}.r-ficha .r-precio b{font-size:32px;margin-right:10px}
