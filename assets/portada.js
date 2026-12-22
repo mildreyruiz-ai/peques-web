@@ -7,7 +7,7 @@
   $("#xTitulo").innerHTML = CAMPANA.titulo;
   $("#xTexto").textContent = CAMPANA.texto;
   $("#xSello").innerHTML = `<small>${esc(CAMPANA.sello[0])}</small><b>${esc(CAMPANA.sello[1])}</b><small>${esc(CAMPANA.sello[2])}</small>`;
-  $("#condiciones").textContent = CAMPANA.condiciones;
+  if ($("#condiciones")) $("#condiciones").textContent = CAMPANA.condiciones;
 
   // cinta de avisos (se duplica para que el desplazamiento sea continuo)
   const cinta = $("#cinta");
@@ -27,7 +27,7 @@
     </a>`).join("");
   document.querySelectorAll("[data-rebajas]").forEach((a) => a.setAttribute("href", PAGINA_REBAJAS));
 
-  $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
+  if ($("#listaOfertas")) $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
     const msg = encodeURIComponent(`Hola Peque's, me interesa la oferta de Navidad "${o.titulo}" (${o.descuento}).`);
     return `<article class="oferta ${OFERTAS.indexOf(o) % 2 ? "verde" : "rojo"}">
       <a class="ph" href="tienda.html?cat=${esc(o.filtro)}#catalogo"><img src="assets/img/${esc(o.img)}" alt="${esc(o.titulo)}" loading="lazy"><span class="dto">${esc(o.descuento)}</span></a>

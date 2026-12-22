@@ -26,32 +26,8 @@ const DESTACADOS = [
 ];
 const PAGINA_REBAJAS = "rebajas.html";
 
-const OFERTAS = [
-  {
-    descuento: "-20%",
-    titulo: "Vestidos y conjuntos de fiesta",
-    texto: "Ceremonia de Eva Martínez para Nochebuena, Nochevieja y la foto de familia.",
-    img: "em-rosa-tul.jpg", filtro: "ceremonia"
-  },
-  {
-    descuento: "-15%",
-    titulo: "Tocados, diademas y esparteñas",
-    texto: "Los detalles que completan el look de las fiestas. Toda la colección de accesorios.",
-    img: "acc-tocados.jpg", filtro: "accesorios"
-  },
-  {
-    descuento: "-10%",
-    titulo: "Bebé y cajas de bautizo",
-    texto: "Primera puesta y canastillas. Un regalo de Reyes que se guarda para siempre.",
-    img: "bebe-caja-bautizo.jpg", filtro: "bebe"
-  },
-  {
-    descuento: "-10%",
-    titulo: "Reserva tu comunión 2027",
-    texto: "Si reservas el vestido o el traje de comunión antes de Reyes, te descontamos un 10 %.",
-    img: "em-nina-largo.jpg", filtro: "comunion-nina"
-  }
-];
+// Por ahora no hay más descuentos que las rebajas (Mildrey, 22/12/2026): el resto de la web es escaparate.
+const OFERTAS = [];
 
 function campanaActiva(d = new Date()) {
   if (!CAMPANA.activa) return false;
