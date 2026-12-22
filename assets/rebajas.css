@@ -1,0 +1,69 @@
+/* Rebajas: listado y fichas. Usa los colores del tema de temporada (estilo.css). */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.r-hero{background:var(--barra);color:var(--barraTx);padding:0;overflow:hidden}
+.r-hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;min-height:500px}
+.r-hero .tx{padding:56px 0}
+.r-hero h1{font-size:clamp(44px,5.6vw,80px);line-height:1;letter-spacing:-.02em}
+.r-hero h1 em{display:block;font-style:italic;color:#F3C96B}
+.r-hero p{font-size:18px;max-width:460px;margin:22px 0 28px}
+.r-hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.r-hero .btn-oro{background:#F3C96B;border-color:#F3C96B;color:#22304A}
+.r-hero .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-self:end}
+.r-hero .trio img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:120px 120px 0 0}
+.r-hero .trio img:nth-child(2){aspect-ratio:3/5.8}
+.r-hero .trio{align-items:end}
+.r-lista{padding-top:36px}
+.r-filtros{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.r-filtros .filtros{margin:0}
+.r-sel{font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px}
+.r-sel select{font:inherit;color:inherit;background:#fff;border:1.5px solid #cfc4b2;border-radius:99px;padding:9px 16px}
+#rCuenta{font-size:14px;color:#4b5563;margin-left:auto}
+.r-sec{padding:48px 0 0;scroll-margin-top:130px}
+.r-sec h2,.r-mas h2{font-size:clamp(28px,3vw,40px);line-height:1.1;margin-bottom:24px}
+.r-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.r-card{display:flex;flex-direction:column}
+.r-card[hidden],.r-sec[hidden]{display:none}
+.r-card .ph,.r-ficha .grande{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--crema2)}
+.r-card .ph img,.r-ficha .grande img{width:100%;height:100%;object-fit:cover}
+.r-card .ph img{transition:transform .5s}.r-card:hover .ph img{transform:scale(1.03)}
+.r-card .dto,.r-ficha .dto{position:absolute;top:12px;right:12px;background:#B3243A;color:#fff;font-weight:700;font-size:16px;line-height:1;padding:9px 12px;border-radius:99px}
+.r-card h3{font-size:20px;line-height:1.2;margin:14px 0 4px}
+.r-card .r-talla{font-size:14px;color:#4b5563}
+.r-precio{display:block;margin-top:6px;font-size:15px}
+.r-precio b{font-size:20px;font-weight:700;color:#A3202E;margin-right:6px;font-variant-numeric:tabular-nums}
+.r-precio s{color:#5b6472}
+.r-vacio{padding:60px 0;font-size:17px}.r-vacio button{text-decoration:underline;font-weight:500}
+.r-lista .condiciones{margin-top:52px;font-size:14px;color:#4b5563;max-width:720px;text-align:left}
+/* ficha */
+.r-ficha{display:grid;grid-template-columns:1.05fr 1fr;gap:28px 60px;align-items:start;padding-top:28px}
+.r-ficha .migas{grid-column:1/-1;font-size:14px;color:#4b5563}.r-ficha .migas a{text-decoration:underline;text-underline-offset:3px}
+.r-ficha .dto{font-size:20px;padding:12px 16px;top:16px;right:16px}
+.r-ficha .minis{display:flex;gap:12px;margin-top:12px}
+.r-ficha .minis button{width:84px;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:2px}
+.r-ficha .minis button.on{outline-color:var(--noche)}
+.r-ficha .minis img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.r-ficha .info{padding-top:12px;max-width:480px}
+.r-ficha h1{font-size:clamp(34px,3.8vw,52px);line-height:1.06;letter-spacing:-.015em}
+.r-ficha .r-precio{margin:16px 0 18px;font-size:19px}.r-ficha .r-precio b{font-size:32px;margin-right:10px}
+.r-ficha .desc{color:#3f4a5a;font-size:16px}
+.r-ficha dl{display:grid;grid-template-columns:80px 1fr;gap:6px 12px;margin-top:18px;font-size:15px}
+.r-ficha dt{color:#5b6472}
+.r-ficha .lb{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:10px}
+.r-ficha .lb a{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.r-ficha .opt label.lb{text-transform:none;letter-spacing:0}
+.r-ficha .info>.btn{width:100%;margin-top:10px}
+.r-ficha .ayuda{margin-top:14px;font-size:14px;color:#4b5563}
+.r-mas{padding-top:80px;padding-bottom:0}
+@media (max-width:1000px){.r-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){
+ .r-hero .wrap{grid-template-columns:1fr;gap:0;min-height:0}.r-hero .tx{padding:36px 0 28px}.r-hero p{font-size:16px;margin:16px 0 22px}
+ .r-hero .trio{gap:10px}.r-hero .trio img{aspect-ratio:3/4}.r-hero .trio img:nth-child(2){aspect-ratio:3/4.4}
+ .r-lista{padding-top:22px}
+ .r-filtros .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none;max-width:100vw}.r-filtros .filtros button{white-space:nowrap;flex:none}
+ .r-sec{padding-top:34px;scroll-margin-top:110px}
+ .r-grid{grid-template-columns:1fr 1fr;gap:26px 14px}.r-card h3{font-size:17px}.r-card .dto{top:8px;right:8px;font-size:14px;padding:7px 10px}
+ .r-card .r-precio b{font-size:18px}
+ .r-ficha{grid-template-columns:1fr;gap:16px;padding-top:18px}.r-ficha .info{max-width:none;padding-top:4px}
+ .r-mas{padding-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.r-card .ph img{transition:none}}
