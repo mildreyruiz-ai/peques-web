@@ -70,3 +70,13 @@ const REDES = {
   l.src = yo.replace(/comun\.js(\?.*)?$/, "lupa.js"); l.defer = true;
   document.body.appendChild(l);
 })();
+
+// Cuenta los toques en WhatsApp (día, tipo y página; nada personal). Ver functions/api/toque.js
+function contarToque(tipo) {
+  try { fetch("/api/toque", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ tipo, pagina: location.pathname }) }).catch(() => {}); } catch (e) {}
+}
+["click", "auxclick"].forEach((ev) => document.addEventListener(ev, (e) => {
+  if (ev === "auxclick" && e.button !== 1) return;
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+  if (a) contarToque(a.id === "rCompartir" ? "compartir" : "pregunta");
+}));

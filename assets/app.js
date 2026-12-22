@@ -162,6 +162,7 @@
     const txt = `Hola Peque's 👋 Me gustaría reservar estas prendas para recogerlas en la tienda:\n\n${lin}\n\n` +
       (datos.cNombre ? `Nombre: ${datos.cNombre}\n` : "") + (datos.cFecha ? `Fecha del evento: ${datos.cFecha}\n` : "") + (datos.cNota ? `Notas: ${datos.cNota}\n` : "") +
       `\n¿Me confirmáis disponibilidad y precio? ¡Gracias!`;
+    if (typeof contarToque === "function") contarToque("pedido");
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
   };
   addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrarFicha(); cerrarCajon(); } });
