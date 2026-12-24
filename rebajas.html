@@ -47,133 +47,142 @@
  </div>
 </section>
 <div class="wrap r-lista">
- <div class="r-filtros">
-  <div class="filtros" role="group" aria-label="Tipo de prenda"><button class="on" data-cat="" aria-pressed="true">Todo</button><button data-cat="temporada" aria-pressed="false">Rebajas de temporada</button><button data-cat="comunion" aria-pressed="false">Vestidos de comunión en rebajas</button></div>
-  <label class="r-sel">Talla <select id="fTalla"><option value="">Todas</option><option>6 meses</option><option>9 meses</option><option>12 meses</option><option>18 meses</option><option>24 meses</option><option>36 meses</option><option>4 años</option><option>5 años</option><option>6 años</option><option>8 años</option><option>10 años</option><option>12 años</option></select></label>
-  <span id="rCuenta" role="status">33 prendas</span>
+ <form class="r-lado" id="rLado" aria-label="Filtrar las rebajas">
+ <div class="f-cab"><h2>Filtrar por</h2><button type="button" id="fCerrar" aria-label="Cerrar los filtros">×</button></div>
+ <div class="f-cuerpo">
+ <fieldset><legend>Para</legend><label class="f-op"><input type="checkbox" name="para" value="niña" data-txt="Niña"> <span>Niña</span> <small>28</small></label><label class="f-op"><input type="checkbox" name="para" value="niño" data-txt="Niño"> <span>Niño</span> <small>5</small></label></fieldset>
+ <fieldset><legend>Tipo de prenda</legend><label class="f-op"><input type="checkbox" name="tipo" value="Abrigos y anoraks" data-txt="Abrigos y anoraks"> <span>Abrigos y anoraks</span> <small>15</small></label><label class="f-op"><input type="checkbox" name="tipo" value="Jerséis" data-txt="Jerséis"> <span>Jerséis</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="tipo" value="Pantalones" data-txt="Pantalones"> <span>Pantalones</span> <small>3</small></label><label class="f-op"><input type="checkbox" name="tipo" value="Conjuntos" data-txt="Conjuntos"> <span>Conjuntos</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="tipo" value="Vestidos" data-txt="Vestidos"> <span>Vestidos</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="tipo" value="Vestidos de comunión" data-txt="Vestidos de comunión"> <span>Vestidos de comunión</span> <small>12</small></label></fieldset>
+ <fieldset><legend>Precio</legend><label class="f-op"><input checked type="radio" name="precio" value="" data-txt="Todos los precios"> <span>Todos los precios</span> <small>33</small></label><label class="f-op"><input type="radio" name="precio" value="0-20" data-txt="Hasta 20 €"> <span>Hasta 20 €</span> <small>4</small></label><label class="f-op"><input type="radio" name="precio" value="20-50" data-txt="De 20 a 50 €"> <span>De 20 a 50 €</span> <small>16</small></label><label class="f-op"><input type="radio" name="precio" value="50-100" data-txt="De 50 a 100 €"> <span>De 50 a 100 €</span> <small>1</small></label><label class="f-op"><input type="radio" name="precio" value="100-200" data-txt="De 100 a 200 €"> <span>De 100 a 200 €</span> <small>4</small></label><label class="f-op"><input type="radio" name="precio" value="200-" data-txt="200 € o más"> <span>200 € o más</span> <small>8</small></label><div class="f-rango"><label>Mín. € <input id="fMin" type="text" inputmode="decimal" autocomplete="off"></label><label>Máx. € <input id="fMax" type="text" inputmode="decimal" autocomplete="off"></label><button type="submit">Ir</button></div></fieldset>
+ <fieldset><legend>Talla</legend><p>Bebé</p><div class="f-tallas"><label class="f-op"><input type="checkbox" name="talla" value="6" data-txt="6 meses"> <span>6 meses</span> <small>2</small></label><label class="f-op"><input type="checkbox" name="talla" value="9" data-txt="9 meses"> <span>9 meses</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="talla" value="12" data-txt="12 meses"> <span>12 meses</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="talla" value="18" data-txt="18 meses"> <span>18 meses</span> <small>2</small></label></div><p>Niña y niño</p><div class="f-tallas"><label class="f-op"><input type="checkbox" name="talla" value="24" data-txt="2 años (24 meses)"> <span>2 años (24 meses)</span> <small>3</small></label><label class="f-op"><input type="checkbox" name="talla" value="36" data-txt="3 años (36 meses)"> <span>3 años (36 meses)</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="talla" value="48" data-txt="4 años"> <span>4 años</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="talla" value="60" data-txt="5 años"> <span>5 años</span> <small>2</small></label><label class="f-op"><input type="checkbox" name="talla" value="72" data-txt="6 años"> <span>6 años</span> <small>1</small></label><label class="f-op"><input type="checkbox" name="talla" value="96" data-txt="8 años"> <span>8 años</span> <small>4</small></label><label class="f-op"><input type="checkbox" name="talla" value="120" data-txt="10 años"> <span>10 años</span> <small>11</small></label><label class="f-op"><input type="checkbox" name="talla" value="144" data-txt="12 años"> <span>12 años</span> <small>6</small></label></div></fieldset>
  </div>
+ <div class="f-pie"><button type="button" class="btn" data-limpiar>Quitar filtros</button><button type="button" class="btn btn-acc" id="fVer">Ver 33 prendas</button></div>
+</form>
+ <div class="r-res">
+  <div class="r-barra"><button type="button" class="btn" id="fAbrir" aria-controls="rLado" aria-expanded="false">Filtrar <b id="fNum" hidden></b></button>
+   <p id="rCuenta" role="status">33 prendas</p></div>
+  <div class="r-activos" id="rActivos" role="group" aria-label="Filtros elegidos" hidden></div>
 <section class="r-sec" data-sec="temporada" id="temporada"><h2>Rebajas de temporada</h2><div class="r-grid">
-<a class="r-card" href="rebaja/trenca-granate.html" data-cat="temporada" data-tallas="10 años">
+<a class="r-card" href="rebaja/trenca-granate.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="37.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-trenca-granate.webp" data-xl="assets/img/reb-trenca-granate-xl.webp" alt="Trenca granate, color granate" width="756" height="1008"><span class="dto">-50%</span></span>
  <h3>Trenca granate</h3>
  <span class="r-talla">Última talla: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>37,95 €</b> <s><span class="sr">Precio anterior: </span>75,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/abrigo-borrego-camel.html" data-cat="temporada" data-tallas="12 años">
+<a class="r-card" href="rebaja/abrigo-borrego-camel.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="28.45" data-talla="144">
  <span class="ph"><img src="assets/img/reb-abrigo-borrego-camel.webp" data-xl="assets/img/reb-abrigo-borrego-camel-xl.webp" alt="Abrigo de borrego camel, color camel" width="756" height="1008"><span class="dto">-50%</span></span>
  <h3>Abrigo de borrego camel</h3>
  <span class="r-talla">Última talla: 12 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>28,45 €</b> <s><span class="sr">Precio anterior: </span>56,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/anorak-fucsia-reversible.html" data-cat="temporada" data-tallas="8 años">
+<a class="r-card" href="rebaja/anorak-fucsia-reversible.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="32.95" data-talla="96">
  <span class="ph"><img src="assets/img/reb-anorak-fucsia-reversible.webp" data-xl="assets/img/reb-anorak-fucsia-reversible-xl.webp" alt="Anorak fucsia reversible, color fucsia / letras, lado fucsia" width="756" height="1008"><span class="dto">-50%</span></span>
  <h3>Anorak fucsia reversible</h3>
  <span class="r-talla">Última talla: 8 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>32,95 €</b> <s><span class="sr">Precio anterior: </span>65,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/anorak-marino-nino.html" data-cat="temporada" data-tallas="24 meses|36 meses">
+<a class="r-card" href="rebaja/anorak-marino-nino.html" data-para="niño" data-tipo="Abrigos y anoraks" data-precio="38.45" data-talla="24|36">
  <span class="ph"><img src="assets/img/reb-anorak-marino-nino.webp" data-xl="assets/img/reb-anorak-marino-nino-xl.webp" alt="Anorak marino con capucha de pelo, color marino" width="756" height="1008"><span class="dto">-50%</span></span>
  <h3>Anorak marino con capucha de pelo</h3>
  <span class="r-talla">Últimas 2 tallas: 24 y 36 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>38,45 €</b> <s><span class="sr">Precio anterior: </span>76,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/anorak-granate-flores.html" data-cat="temporada" data-tallas="6 meses|9 meses">
+<a class="r-card" href="rebaja/anorak-granate-flores.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="29.95" data-talla="6|9">
  <span class="ph"><img src="assets/img/reb-anorak-granate-flores.webp" data-xl="assets/img/reb-anorak-granate-flores-xl.webp" alt="Anorak granate con flores, color burdeos" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Anorak granate con flores</h3>
  <span class="r-talla">Últimas 2 tallas: 6 y 9 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>29,95 €</b> <s><span class="sr">Precio anterior: </span>59,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/plumas-rosa-lazo.html" data-cat="temporada" data-tallas="5 años">
+<a class="r-card" href="rebaja/plumas-rosa-lazo.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="37.95" data-talla="60">
  <span class="ph"><img src="assets/img/reb-plumas-rosa-lazo.webp" data-xl="assets/img/reb-plumas-rosa-lazo-xl.webp" alt="Plumas rosa con lazo, color rosa palo metalizado" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Plumas rosa con lazo</h3>
  <span class="r-talla">Última talla: 5 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>37,95 €</b> <s><span class="sr">Precio anterior: </span>75,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/plumas-rosa-metalico.html" data-cat="temporada" data-tallas="5 años">
+<a class="r-card" href="rebaja/plumas-rosa-metalico.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="37.45" data-talla="60">
  <span class="ph"><img src="assets/img/reb-plumas-rosa-metalico.webp" data-xl="assets/img/reb-plumas-rosa-metalico-xl.webp" alt="Plumas rosa metalizado, color rosa metalizado, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Plumas rosa metalizado</h3>
  <span class="r-talla">Última talla: 5 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>37,45 €</b> <s><span class="sr">Precio anterior: </span>74,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/abrigo-verde-agua.html" data-cat="temporada" data-tallas="8 años">
+<a class="r-card" href="rebaja/abrigo-verde-agua.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="69.95" data-talla="96">
  <span class="ph"><img src="assets/img/reb-abrigo-verde-agua.webp" data-xl="assets/img/reb-abrigo-verde-agua-xl.webp" alt="Abrigo acolchado verde agua, color verde agua" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Abrigo acolchado verde agua</h3>
  <span class="r-talla">Última talla: 8 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>69,95 €</b> <s><span class="sr">Precio anterior: </span>139,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/trenca-gris-nino.html" data-cat="temporada" data-tallas="18 meses">
+<a class="r-card" href="rebaja/trenca-gris-nino.html" data-para="niño" data-tipo="Abrigos y anoraks" data-precio="32.45" data-talla="18">
  <span class="ph"><img src="assets/img/reb-trenca-gris-nino.webp" data-xl="assets/img/reb-trenca-gris-nino-xl.webp" alt="Trenca acolchada gris, color gris" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Trenca acolchada gris</h3>
  <span class="r-talla">Última talla: 18 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>32,45 €</b> <s><span class="sr">Precio anterior: </span>64,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/anorak-gris-perla.html" data-cat="temporada" data-tallas="24 meses">
+<a class="r-card" href="rebaja/anorak-gris-perla.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="47.34" data-talla="24">
  <span class="ph"><img src="assets/img/reb-anorak-gris-perla.webp" data-xl="assets/img/reb-anorak-gris-perla-xl.webp" alt="Anorak gris perla, color gris perla, con capucha" width="756" height="1008" loading="lazy"><span class="dto">-40%</span></span>
  <h3>Anorak gris perla</h3>
  <span class="r-talla">Última talla: 24 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>47,34 €</b> <s><span class="sr">Precio anterior: </span>78,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/plumas-gris-cuello-pelo.html" data-cat="temporada" data-tallas="18 meses">
+<a class="r-card" href="rebaja/plumas-gris-cuello-pelo.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="33.95" data-talla="18">
  <span class="ph"><img src="assets/img/reb-plumas-gris-cuello-pelo.webp" data-xl="assets/img/reb-plumas-gris-cuello-pelo-xl.webp" alt="Plumas gris con cuello de pelo, color gris, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Plumas gris con cuello de pelo</h3>
  <span class="r-talla">Última talla: 18 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>33,95 €</b> <s><span class="sr">Precio anterior: </span>67,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/anorak-reversible-nino.html" data-cat="temporada" data-tallas="6 meses">
+<a class="r-card" href="rebaja/anorak-reversible-nino.html" data-para="niño" data-tipo="Abrigos y anoraks" data-precio="29.95" data-talla="6">
  <span class="ph"><img src="assets/img/reb-anorak-reversible-nino.webp" data-xl="assets/img/reb-anorak-reversible-nino-xl.webp" alt="Anorak reversible azul y rojo, color azul / rojo, lado azul" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Anorak reversible azul y rojo</h3>
  <span class="r-talla">Última talla: 6 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>29,95 €</b> <s><span class="sr">Precio anterior: </span>59,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/abrigo-acolchado-marino.html" data-cat="temporada" data-tallas="4 años">
+<a class="r-card" href="rebaja/abrigo-acolchado-marino.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="38.45" data-talla="48">
  <span class="ph"><img src="assets/img/reb-abrigo-acolchado-marino.webp" data-xl="assets/img/reb-abrigo-acolchado-marino-xl.webp" alt="Abrigo acolchado marino, color marino" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Abrigo acolchado marino</h3>
  <span class="r-talla">Última talla: 4 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>38,45 €</b> <s><span class="sr">Precio anterior: </span>76,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/abrigo-acolchado-camel.html" data-cat="temporada" data-tallas="12 meses">
+<a class="r-card" href="rebaja/abrigo-acolchado-camel.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="32.95" data-talla="12">
  <span class="ph"><img src="assets/img/reb-abrigo-acolchado-camel.webp" data-xl="assets/img/reb-abrigo-acolchado-camel-xl.webp" alt="Abrigo acolchado camel, color camel" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Abrigo acolchado camel</h3>
  <span class="r-talla">Última talla: 12 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>32,95 €</b> <s><span class="sr">Precio anterior: </span>65,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/abrigo-camel-botones.html" data-cat="temporada" data-tallas="24 meses">
+<a class="r-card" href="rebaja/abrigo-camel-botones.html" data-para="niña" data-tipo="Abrigos y anoraks" data-precio="24.45" data-talla="24">
  <span class="ph"><img src="assets/img/reb-abrigo-camel-botones.webp" data-xl="assets/img/reb-abrigo-camel-botones-xl.webp" alt="Abrigo de paño camel, color camel" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Abrigo de paño camel</h3>
  <span class="r-talla">Última talla: 24 meses</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>24,45 €</b> <s><span class="sr">Precio anterior: </span>48,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-cuadros-gris.html" data-cat="temporada" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-cuadros-gris.html" data-para="niña" data-tipo="Vestidos" data-precio="22.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-cuadros-gris.webp" data-xl="assets/img/reb-vestido-cuadros-gris-xl.webp" alt="Vestido de cuadros gris, color gris, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido de cuadros gris</h3>
  <span class="r-talla">Última talla: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>22,95 €</b> <s><span class="sr">Precio anterior: </span>45,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/conjunto-cuadros.html" data-cat="temporada" data-tallas="12 años">
+<a class="r-card" href="rebaja/conjunto-cuadros.html" data-para="niña" data-tipo="Conjuntos" data-precio="29.95" data-talla="144">
  <span class="ph"><img src="assets/img/reb-conjunto-cuadros.webp" data-xl="assets/img/reb-conjunto-cuadros-xl.webp" alt="Conjunto de blusa y short, color cuadros marino y mostaza, conjunto completo" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Conjunto de blusa y short</h3>
  <span class="r-talla">Última talla: 12 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>29,95 €</b> <s><span class="sr">Precio anterior: </span>59,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/blusa-mostaza.html" data-cat="temporada" data-tallas="10 años">
+<a class="r-card" href="rebaja/blusa-mostaza.html" data-para="niña" data-tipo="Jerséis" data-precio="15.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-blusa-mostaza.webp" data-xl="assets/img/reb-blusa-mostaza-xl.webp" alt="Jersey mostaza con lazada, color mostaza" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Jersey mostaza con lazada</h3>
  <span class="r-talla">Última talla: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>15,95 €</b> <s><span class="sr">Precio anterior: </span>31,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/pantalon-rojo-cuadros.html" data-cat="temporada" data-tallas="10 años">
+<a class="r-card" href="rebaja/pantalon-rojo-cuadros.html" data-para="niño" data-tipo="Pantalones" data-precio="16.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-pantalon-rojo-cuadros.webp" data-xl="assets/img/reb-pantalon-rojo-cuadros-xl.webp" alt="Pantalón rojo de cuadros, color rojo" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Pantalón rojo de cuadros</h3>
  <span class="r-talla">Última talla: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>16,95 €</b> <s><span class="sr">Precio anterior: </span>33,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/pantalon-gris.html" data-cat="temporada" data-tallas="12 años">
+<a class="r-card" href="rebaja/pantalon-gris.html" data-para="niño" data-tipo="Pantalones" data-precio="15.95" data-talla="144">
  <span class="ph"><img src="assets/img/reb-pantalon-gris.webp" data-xl="assets/img/reb-pantalon-gris-xl.webp" alt="Pantalón ancho gris, color gris, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Pantalón ancho gris</h3>
  <span class="r-talla">Última talla: 12 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>15,95 €</b> <s><span class="sr">Precio anterior: </span>31,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/pantalon-gris-claro.html" data-cat="temporada" data-tallas="12 años">
+<a class="r-card" href="rebaja/pantalon-gris-claro.html" data-para="niña" data-tipo="Pantalones" data-precio="15.95" data-talla="144">
  <span class="ph"><img src="assets/img/reb-pantalon-gris-claro.webp" data-xl="assets/img/reb-pantalon-gris-claro-xl.webp" alt="Pantalón gris claro con lazada, color gris claro, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Pantalón gris claro con lazada</h3>
  <span class="r-talla">Última talla: 12 años</span>
@@ -181,73 +190,73 @@
 </a>
 </div></section>
 <section class="r-sec" data-sec="comunion" id="comunion"><h2>Vestidos de comunión en rebajas</h2><p class="r-unicos">Cada vestido es un diseño único y solo queda en la talla indicada.</p><div class="r-grid">
-<a class="r-card" href="rebaja/vestido-clarinete.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-clarinete.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="419.94" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-clarinete.webp" data-xl="assets/img/reb-vestido-clarinete-xl.webp" alt="Vestido Clarinete, color crudo natural, delante" width="756" height="1008" loading="lazy"><span class="dto">-40%</span></span>
  <h3>Vestido Clarinete</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>419,94 €</b> <s><span class="sr">Precio anterior: </span>699,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-jan-van.html" data-cat="comunion" data-tallas="8 años">
+<a class="r-card" href="rebaja/vestido-jan-van.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="257.97" data-talla="96">
  <span class="ph"><img src="assets/img/reb-vestido-jan-van.webp" data-xl="assets/img/reb-vestido-jan-van-xl.webp" alt="Vestido Jan Van, color crudo natural, delante" width="756" height="1008" loading="lazy"><span class="dto">-40%</span></span>
  <h3>Vestido Jan Van</h3>
  <span class="r-talla">Diseño y talla únicos: 8 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>257,97 €</b> <s><span class="sr">Precio anterior: </span>429,95 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-lira.html" data-cat="comunion" data-tallas="6 años">
+<a class="r-card" href="rebaja/vestido-lira.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="271.74" data-talla="72">
  <span class="ph"><img src="assets/img/reb-vestido-lira.webp" data-xl="assets/img/reb-vestido-lira-xl.webp" alt="Vestido Lira, color blanco y celeste, delante" width="756" height="1008" loading="lazy"><span class="dto">-40%</span></span>
  <h3>Vestido Lira</h3>
  <span class="r-talla">Diseño y talla únicos: 6 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>271,74 €</b> <s><span class="sr">Precio anterior: </span>452,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-cornamusa.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-cornamusa.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="343.74" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-cornamusa.webp" data-xl="assets/img/reb-vestido-cornamusa-xl.webp" alt="Vestido Cornamusa, color crudo natural, delante" width="756" height="1008" loading="lazy"><span class="dto">-40%</span></span>
  <h3>Vestido Cornamusa</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>343,74 €</b> <s><span class="sr">Precio anterior: </span>572,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-dalila.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-dalila.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="199.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-dalila.webp" data-xl="assets/img/reb-vestido-dalila-xl.webp" alt="Vestido Dalila, color color único, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Dalila</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>199,95 €</b> <s><span class="sr">Precio anterior: </span>399,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-laurel.html" data-cat="comunion" data-tallas="12 años">
+<a class="r-card" href="rebaja/vestido-laurel.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="225.45" data-talla="144">
  <span class="ph"><img src="assets/img/reb-vestido-laurel.webp" data-xl="assets/img/reb-vestido-laurel-xl.webp" alt="Vestido Laurel, color blanco y gris, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Laurel</h3>
  <span class="r-talla">Diseño y talla únicos: 12 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>225,45 €</b> <s><span class="sr">Precio anterior: </span>450,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-rembrandt.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-rembrandt.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="302.98" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-rembrandt.webp" data-xl="assets/img/reb-vestido-rembrandt-xl.webp" alt="Vestido Rembrandt, color crudo natural, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Rembrandt</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>302,98 €</b> <s><span class="sr">Precio anterior: </span>605,95 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-lino.html" data-cat="comunion" data-tallas="8 años">
+<a class="r-card" href="rebaja/vestido-lino.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="199.51" data-talla="96">
  <span class="ph"><img src="assets/img/reb-vestido-lino.webp" data-xl="assets/img/reb-vestido-lino-xl.webp" alt="Vestido Lino, color marfil, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Lino</h3>
  <span class="r-talla">Diseño y talla únicos: 8 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>199,51 €</b> <s><span class="sr">Precio anterior: </span>399,01 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-luz.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-luz.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="206.45" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-luz.webp" data-xl="assets/img/reb-vestido-luz-xl.webp" alt="Vestido Luz, color marfil y coral, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Luz</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>206,45 €</b> <s><span class="sr">Precio anterior: </span>412,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-lisandra.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-lisandra.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="193.95" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-lisandra.webp" data-xl="assets/img/reb-vestido-lisandra-xl.webp" alt="Vestido Lisandra, color blanco y rosa, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Lisandra</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>193,95 €</b> <s><span class="sr">Precio anterior: </span>387,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-fabricia.html" data-cat="comunion" data-tallas="10 años">
+<a class="r-card" href="rebaja/vestido-fabricia.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="156.45" data-talla="120">
  <span class="ph"><img src="assets/img/reb-vestido-fabricia.webp" data-xl="assets/img/reb-vestido-fabricia-xl.webp" alt="Vestido Fabricia, color blanco y malva, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido Fabricia</h3>
  <span class="r-talla">Diseño y talla únicos: 10 años</span>
  <span class="r-precio"><b><span class="sr">Precio rebajado: </span>156,45 €</b> <s><span class="sr">Precio anterior: </span>312,90 €</s></span>
 </a>
-<a class="r-card" href="rebaja/vestido-encaje.html" data-cat="comunion" data-tallas="12 años">
+<a class="r-card" href="rebaja/vestido-encaje.html" data-para="niña" data-tipo="Vestidos de comunión" data-precio="273.95" data-talla="144">
  <span class="ph"><img src="assets/img/reb-vestido-encaje.webp" data-xl="assets/img/reb-vestido-encaje-xl.webp" alt="Vestido de encaje crudo, color crudo, delante" width="756" height="1008" loading="lazy"><span class="dto">-50%</span></span>
  <h3>Vestido de encaje crudo</h3>
  <span class="r-talla">Diseño y talla únicos: 12 años</span>
@@ -255,8 +264,9 @@
 </a>
 </div></section>
 
- <p class="r-vacio" id="rVacio" hidden>No hay prendas rebajadas de ese tipo en esa talla. <button id="rTodo">Ver todas las rebajas</button></p>
+ <p class="r-vacio" id="rVacio" hidden>No hay ninguna prenda rebajada con esos filtros. Quita alguno o <button type="button" data-limpiar>mira todas las rebajas</button></p>
  <p class="condiciones">Solo quedan las tallas indicadas en cada prenda. El precio tachado es el precio marcado en la tienda antes de la rebaja. Las prendas se reservan sin pago y se recogen en Plaza Mayor, 21, Local 4, 13001 Ciudad Real o se envían a domicilio (el envío se acuerda por WhatsApp). Cambios en 15 días desde la fecha del ticket: los artículos rebajados se cambian por otros artículos rebajados y en rebajas no se hacen ni se admiten vales (<a href="cambios.html">política de cambios</a>).</p>
+ </div>
 </div>
 </main>
 <footer>

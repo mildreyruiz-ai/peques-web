@@ -2,27 +2,98 @@
 (function () {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* ---------- listado ---------- */
-  const sel = $("#fTalla");
-  if (sel) {
-    let cat = "";
-    const pintar = () => {
-      let n = 0;
-      $$(".r-sec").forEach((s) => {
-        let v = 0;
-        s.querySelectorAll(".r-card").forEach((c) => {
-          const ok = (!cat || c.dataset.cat === cat) && (!sel.value || c.dataset.tallas.split("|").includes(sel.value));
-          c.hidden = !ok; if (ok) v++;
-        });
-        s.hidden = !v; n += v;
-      });
-      $$(".r-filtros [data-cat]").forEach((b) => { const on = b.dataset.cat === cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-      $("#rCuenta").textContent = n + (n === 1 ? " prenda" : " prendas");
-      $("#rVacio").hidden = n > 0;
+  /* ---------- listado: filtros a la izquierda ----------
+     Dentro de un apartado se suman opciones (niña o niño); entre apartados se acota (niña y 8 años).
+     Los números de cada opción dicen cuántas prendas quedarían con el resto de filtros puestos. */
+  const lado = $("#rLado");
+  if (lado) {
+    const min = $("#fMin"), max = $("#fMax"), abrir = $("#fAbrir");
+    const ops = [...lado.querySelectorAll("input[name]")];
+    const num = (t) => { const n = parseFloat(t.replace(",", ".")); return n >= 0 ? n : null; };
+    const euros = (n) => String(n).replace(".", ",") + " €";
+    const cards = $$(".r-sec .r-card").map((el) => ({ el, para: el.dataset.para.split("|"), tipo: [el.dataset.tipo], talla: el.dataset.talla.split("|"), precio: parseFloat(el.dataset.precio) }));
+    let rango = null; // precio escrito a mano: [mín, máx], cualquiera de los dos puede ser null
+
+    const elegidos = (campo) => ops.filter((i) => i.name === campo && i.checked && i.value).map((i) => i.value);
+    const enPrecio = (p, [a, b], hastaIncluido) => (a === null || p >= a) && (b === null || (hastaIncluido ? p <= b : p < b));
+    const tramo = (v) => v.split("-").map((x) => (x === "" ? null : +x));
+    const cumple = (c, campo, valores) => !valores.length || valores.some((v) => (campo === "precio" ? enPrecio(c.precio, tramo(v)) : c[campo].includes(v)));
+    const pasa = (c, est, menos) => ["para", "tipo", "talla", "precio"].every((k) => k === menos || cumple(c, k, est[k])) && (menos === "precio" || !rango || enPrecio(c.precio, rango, true));
+    const prendas = (n) => n + (n === 1 ? " prenda" : " prendas");
+
+    const guardar = (est) => {
+      const q = new URLSearchParams();
+      ["para", "tipo", "talla", "precio"].forEach((k) => est[k].forEach((v) => q.append(k, v)));
+      if (rango) q.set("rango", rango.map((x) => x ?? "").join("-"));
+      try { history.replaceState(null, "", location.pathname + (q.size || [...q].length ? "?" + q : "") + location.hash); } catch (e) { /* vista previa */ }
     };
-    $$(".r-filtros [data-cat]").forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; pintar(); }));
-    sel.addEventListener("change", pintar);
-    $("#rTodo").addEventListener("click", () => { cat = ""; sel.value = ""; pintar(); });
+    const chip = (texto, quitar) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = texto + " ×"; b.setAttribute("aria-label", "Quitar filtro: " + texto);
+      b.addEventListener("click", () => { quitar(); pintar(); ($("#rActivos button") || abrir).focus({ preventScroll: true }); });
+      return b;
+    };
+    const quitarRango = () => { rango = null; min.value = max.value = ""; };
+    const todosPrecios = () => { ops.find((i) => i.name === "precio" && !i.value).checked = true; };
+
+    function pintar() {
+      const est = {}; ["para", "tipo", "talla", "precio"].forEach((k) => (est[k] = elegidos(k)));
+      let n = 0;
+      cards.forEach((c) => { c.el.hidden = !pasa(c, est); if (!c.el.hidden) n++; });
+      $$(".r-sec").forEach((s) => (s.hidden = !s.querySelector(".r-card:not([hidden])")));
+      ops.forEach((i) => {
+        const k = cards.filter((c) => pasa(c, est, i.name) && (!i.value || cumple(c, i.name, [i.value]))).length;
+        const fila = i.closest("label");
+        fila.querySelector("small").textContent = k;
+        i.disabled = !k && !i.checked; fila.classList.toggle("nada", i.disabled);
+      });
+      const activos = ops.filter((i) => i.checked && i.value).map((i) => chip(i.dataset.txt, () => { i.checked = false; if (i.type === "radio") todosPrecios(); }));
+      if (rango) activos.push(chip(rango[0] === null ? "Hasta " + euros(rango[1]) : rango[1] === null ? "Desde " + euros(rango[0]) : `De ${euros(rango[0])} a ${euros(rango[1])}`, quitarRango));
+      const hay = activos.length;
+      if (hay > 1) { const b = document.createElement("button"); b.type = "button"; b.className = "todo"; b.textContent = "Quitar todos"; b.addEventListener("click", limpiar); activos.push(b); }
+      $("#rActivos").replaceChildren(...activos); $("#rActivos").hidden = !hay;
+      $("#fNum").textContent = hay; $("#fNum").hidden = !hay;
+      $("#rCuenta").textContent = hay ? `${n} de ${prendas(cards.length)}` : prendas(n);
+      $("#fVer").textContent = "Ver " + prendas(n);
+      $("#rVacio").hidden = n > 0;
+      guardar(est);
+    }
+    function limpiar() { ops.forEach((i) => (i.checked = false)); todosPrecios(); quitarRango(); pintar(); }
+
+    lado.addEventListener("change", (e) => {
+      if (!e.target.name) return;
+      if (e.target.name === "precio") quitarRango();
+      pintar();
+    });
+    lado.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let a = num(min.value), b = num(max.value);
+      if (a !== null && b !== null && a > b) { [a, b] = [b, a]; min.value = String(a).replace(".", ","); max.value = String(b).replace(".", ","); }
+      rango = a === null && b === null ? null : [a, b];
+      todosPrecios(); pintar();
+    });
+    $$("[data-limpiar]").forEach((b) => b.addEventListener("click", limpiar));
+
+    // En el móvil los filtros se abren a pantalla completa
+    const fuera = [...document.body.children].filter((x) => !x.contains(lado) && x.tagName !== "SCRIPT");
+    const panel = (on) => {
+      lado.classList.toggle("abierto", on); document.documentElement.classList.toggle("sin-scroll", on);
+      abrir.setAttribute("aria-expanded", on); fuera.forEach((x) => (x.inert = on));
+      const res = $(".r-res"); res.inert = on;
+      if (on) $("#fCerrar").focus(); else abrir.focus({ preventScroll: true });
+    };
+    abrir.addEventListener("click", () => panel(true));
+    $("#fCerrar").addEventListener("click", () => panel(false));
+    $("#fVer").addEventListener("click", () => { panel(false); $(".r-lista").scrollIntoView(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lado.classList.contains("abierto")) panel(false); });
+    matchMedia("(min-width:901px)").addEventListener("change", (e) => { if (e.matches && lado.classList.contains("abierto")) panel(false); });
+
+    // Un enlace a un grupo (#comunion) que los filtros han ocultado: se quitan los filtros
+    $$('a[href*="#"]').forEach((a) => a.addEventListener("click", () => { const s = a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (s && s.hidden) limpiar(); }));
+
+    // Los filtros van en la dirección: se conservan al volver de una prenda y se pueden compartir
+    const q = new URLSearchParams(location.search);
+    ops.forEach((i) => { if (i.value && q.getAll(i.name).includes(i.value)) i.checked = true; });
+    if (q.get("rango")) { const [a, b] = q.get("rango").split("-").map(num); if (a !== null || (b ?? null) !== null) { rango = [a, b ?? null]; min.value = a ?? ""; max.value = b ?? ""; } }
     pintar();
   }
 
