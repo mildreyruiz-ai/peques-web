@@ -101,15 +101,46 @@
   const btn = $("#rAnadir");
   if (!btn) return;
   const leer = () => { try { return JSON.parse(localStorage.getItem("peques_pedido") || "[]"); } catch (e) { return []; } };
-  const base = JSON.parse(btn.dataset.linea);
-  const tallas = $$("#rTallas button");
-  let talla = tallas.length === 1 ? tallas[0].dataset.t : null;
-  const marcar = (t) => { talla = t; tallas.forEach((b) => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("#rAviso").textContent = ""; };
-  tallas.forEach((b) => b.addEventListener("click", () => marcar(b.dataset.t)));
+  let base = JSON.parse(btn.dataset.linea), talla;
+  const cajaTallas = $("#rTallas"), tallas = () => [...cajaTallas.querySelectorAll("button")];
+  const unica = () => { const b = tallas(); return b.length === 1 ? b[0].dataset.t : null; };
+  const marcar = (t) => { talla = t; tallas().forEach((b) => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("#rAviso").textContent = ""; };
+  cajaTallas.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) marcar(b.dataset.t); });
+  talla = unica();
+
+  const busca = new URLSearchParams(location.search);
+  const q = busca.get("editar");
+  const prev = q === null ? null : leer()[+q];
+
+  /* Mismo modelo en varios colores: la miniatura elegida cambia la foto, las tallas, el precio y los demás datos */
+  const colores = $("#rDatos") ? JSON.parse($("#rDatos").textContent) : [];
+  if (colores.length) {
+    const foto = $("#rFoto"), minis = $$("#rColores button");
+    const elegir = (c) => {
+      if (c.xl) foto.dataset.xl = c.xl; else delete foto.dataset.xl;
+      foto.src = c.img; foto.alt = c.alt;
+      $(".r-ficha .dto").textContent = c.dto;
+      $(".r-ficha h1").textContent = c.nombre;
+      $(".info .r-precio").outerHTML = c.precio;
+      $(".info .desc").textContent = c.desc;
+      $(".info dl").innerHTML = c.lista;
+      cajaTallas.previousElementSibling.firstChild.nodeValue = c.quedan + " ";
+      cajaTallas.innerHTML = c.tallas;
+      $(".r-quedan").textContent = c.solo;
+      $("#rWa").href = c.wa; $("#rCompartir").href = c.compartir; $("#rMessenger").dataset.enlace = c.enlace;
+      base = c.linea; talla = unica(); $("#rAviso").textContent = "";
+      minis.forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === c.id));
+    };
+    minis.forEach((b) => b.addEventListener("click", () => {
+      elegir(colores.find((c) => c.id === b.dataset.color));
+      busca.set("color", b.dataset.color);
+      try { history.replaceState(null, "", location.pathname + "?" + busca); } catch (e) { /* vista previa */ }
+    }));
+    const pedido = colores.find((c) => c.id === (prev ? prev.id : busca.get("color")));
+    if (pedido) elegir(pedido);
+  }
 
   // «Editar» desde Mi pedido llega con ?editar=<posición>
-  const q = new URLSearchParams(location.search).get("editar");
-  const prev = q === null ? null : leer()[+q];
   const editando = prev && prev.id === base.id;
   if (editando) { marcar(prev.talla); $("#rNota").value = prev.nota || ""; btn.textContent = "Guardar cambios"; }
 

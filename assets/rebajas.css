@@ -72,6 +72,16 @@
 .r-ficha .opt label.lb{text-transform:none;letter-spacing:0}
 .r-ficha .info>.btn{width:100%;margin-top:10px}
 .r-ficha .ayuda{margin-top:14px;font-size:14px;color:#4b5563}
+/* mismo modelo en varios colores: una miniatura por color, a la izquierda de la foto */
+.r-card .r-precio small{font-size:14px;font-weight:500}
+.r-ficha .con-colores{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start}
+.r-colores{display:grid;gap:12px}
+.r-colores button{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.r-colores img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.r-colores span{display:block;margin-top:6px;font-size:13px;line-height:1.2;color:#4b5563}
+.r-colores button:hover img{outline-color:#a89b84}
+.r-colores button[aria-pressed=true] img{outline-color:var(--noche)}.r-colores button[aria-pressed=true] span{color:var(--noche);font-weight:700}
+.r-colores button:focus-visible{outline:3px solid var(--acento);outline-offset:4px;border-radius:10px}
 .r-mas{padding-top:80px;padding-bottom:0}
 @media (max-width:1100px){.r-grid{grid-template-columns:repeat(3,1fr)}.r-lista{grid-template-columns:210px minmax(0,1fr);gap:0 28px}.r-res .r-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
@@ -97,5 +107,6 @@
  .r-card .r-precio b{font-size:18px}
  .r-ficha{grid-template-columns:1fr;gap:16px;padding-top:18px}.r-ficha .info{max-width:none;padding-top:4px}
  .r-mas{padding-top:56px}
+ .r-ficha .con-colores{grid-template-columns:62px 1fr;gap:10px}.r-colores span{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.r-card .ph img{transition:none}}
