@@ -115,10 +115,18 @@
   /* Mismo modelo en varios colores: la miniatura elegida cambia la foto, las tallas, el precio y los demás datos */
   const colores = $("#rDatos") ? JSON.parse($("#rDatos").textContent) : [];
   if (colores.length) {
-    const foto = $("#rFoto"), minis = $$("#rColores button");
+    const foto = $("#rFoto"), minis = $$("#rColores button"), vistas = $("#rVistas");
+    if (vistas) vistas.addEventListener("click", (e) => { // más fotos del color elegido
+      const b = e.target.closest("button"); if (!b) return;
+      const i = b.querySelector("img");
+      if (i.dataset.xl) foto.dataset.xl = i.dataset.xl; else delete foto.dataset.xl;
+      foto.src = i.getAttribute("src"); foto.alt = i.alt;
+      vistas.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    });
     const elegir = (c) => {
       if (c.xl) foto.dataset.xl = c.xl; else delete foto.dataset.xl;
       foto.src = c.img; foto.alt = c.alt;
+      if (vistas) vistas.innerHTML = c.vistas;
       $(".r-ficha .dto").textContent = c.dto;
       $(".r-ficha h1").textContent = c.nombre;
       $(".info .r-precio").outerHTML = c.precio;
