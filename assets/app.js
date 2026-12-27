@@ -70,16 +70,33 @@
         <div class="dots">${p.colores.slice(0, 5).map((c) => `<i style="background:${c.hex}" title="${esc(c.nombre)}"></i>`).join("")}<span>${p.colores.length} ${p.colores.length > 1 ? "colores" : "color"}</span></div>
       </article>`).join("");
   }
-  function filtrar(f) {
-    filtro = CATEGORIAS.some((c) => c.id === f) ? f : "todo"; pintarFiltros(); pintarGrid();
-    const u = new URL(location); if (filtro === "todo") u.searchParams.delete("cat"); else u.searchParams.set("cat", filtro);
-    history.replaceState(null, "", u);
+  // La comunión rebajada (escrita en el HTML por generar_seo.py) sale en su categoría, antes de la colección
+  function pintarRebajas() {
+    let hay = false;
+    document.querySelectorAll(".reb-cat").forEach((s) => { s.hidden = s.dataset.cat !== filtro; if (!s.hidden) hay = true; });
+    $("#titColeccion").hidden = !hay;
   }
+  function poner(f) {
+    filtro = CATEGORIAS.some((c) => c.id === f) ? f : "todo"; pintarFiltros(); pintarGrid(); pintarRebajas();
+  }
+  // Cada categoría elegida es un paso del historial, para que «Atrás» vuelva a la anterior
+  function filtrar(f) {
+    const antes = filtro; poner(f);
+    const u = new URL(location); u.searchParams.delete("producto"); u.searchParams.delete("pedido");
+    if (filtro === "todo") u.searchParams.delete("cat"); else u.searchParams.set("cat", filtro);
+    if (filtro !== antes) history.pushState({ peques: 1 }, "", u);
+    marcarMenu();
+  }
+  addEventListener("popstate", () => {
+    const c = new URLSearchParams(location.search).get("cat") || "todo";
+    if (c !== filtro) poner(c);
+    marcarMenu();
+  });
   $("#filtros").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) filtrar(b.dataset.f); });
   document.querySelectorAll("[data-filtro]").forEach((el) => el.addEventListener("click", (e) => {
     e.preventDefault();
     filtrar(el.dataset.filtro || "todo");
-    $("#catalogo").scrollIntoView({ behavior: "smooth" });
+    $(filtro === "todo" ? "#catalogo" : "#filtros").scrollIntoView({ behavior: "smooth" }); // con categoría, directo a las prendas
   }));
   $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) abrirFicha(c.dataset.id); });
   $("#grid").addEventListener("keydown", (e) => { const c = e.target.closest(".card"); if (c && e.key === "Enter") abrirFicha(c.dataset.id); });
@@ -173,9 +190,11 @@
   const q = new URLSearchParams(location.search);
   aplicarTema(tema);
   if (q.get("cat")) filtro = CATEGORIAS.some((c) => c.id === q.get("cat")) ? q.get("cat") : "todo";
-  pintarFiltros(); pintarGrid(); pintarPedido();
-  if (q.get("cat") || location.hash === "#catalogo") {
-    const ir = () => $("#catalogo").scrollIntoView();
+  pintarFiltros(); pintarGrid(); pintarRebajas(); pintarPedido();
+  // al volver con «Atrás» el navegador recupera el punto donde estabas: no hay que moverlo
+  const vuelve = (performance.getEntriesByType("navigation")[0] || {}).type === "back_forward";
+  if (!vuelve && (q.get("cat") || location.hash === "#catalogo")) {
+    const ir = () => $(filtro === "todo" ? "#catalogo" : "#filtros").scrollIntoView();
     if (document.readyState === "complete") ir(); else addEventListener("load", ir);
   }
   if (q.get("producto")) abrirFicha(q.get("producto"));

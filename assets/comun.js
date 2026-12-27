@@ -59,6 +59,39 @@ const REDES = {
   }));
 })();
 
+// Menú: marca solo la página (o la categoría de la tienda) en la que estás. app.js la llama al cambiar de categoría.
+function marcarMenu() {
+  const nav = document.querySelector("nav.main"); if (!nav) return;
+  const ruta = (u) => u.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+  const aqui = ruta(location), cat = new URLSearchParams(location.search).get("cat");
+  let activo = null;
+  nav.querySelectorAll("a").forEach((a) => {
+    const u = new URL(a.href), c = u.searchParams.get("cat");
+    const si = a.classList.contains("reb") ? aqui === ruta(u) || /\/rebaja\/[^/]+$/.test(aqui)
+      : aqui === ruta(u) && (c ? c === cat : !u.hash);
+    if (si) { a.setAttribute("aria-current", "page"); activo = a; } else a.removeAttribute("aria-current");
+  });
+  // en el móvil el menú se desliza: que se vea la página actual
+  if (activo && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = activo.offsetLeft - nav.offsetLeft - (nav.clientWidth - activo.offsetWidth) / 2;
+}
+marcarMenu();
+
+// «Atrás»: vuelve a la página anterior si es de esta web; si se ha entrado directamente, sigue el enlace (inicio o rebajas)
+(function () {
+  const b = document.getElementById("volver"); if (!b) return;
+  const hayAnterior = () => {
+    if (window.navigation && "canGoBack" in navigation) return navigation.canGoBack;
+    if (history.length < 2) return false;
+    if (history.state && history.state.peques) return true;
+    try { return new URL(document.referrer).origin === location.origin; } catch (e) { return false; }
+  };
+  if (b.hidden) b.hidden = !hayAnterior();
+  b.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !hayAnterior()) return;
+    e.preventDefault(); history.back();
+  });
+})();
+
 // Animaciones (se cargan desde la misma carpeta que este archivo)
 (function () {
   const yo = document.currentScript && document.currentScript.src;

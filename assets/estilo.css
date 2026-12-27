@@ -31,7 +31,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(247,241,232,.95);backdro
 .pedido-btn{display:flex;align-items:center;gap:8px;background:var(--noche);color:var(--crema);padding:10px 16px;border-radius:99px;font-weight:500}
 .pedido-btn b{background:var(--acento);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
 nav.main{display:flex;justify-content:center;gap:30px;font-size:14px;padding:0 0 14px;font-weight:500}
-nav.main a.hl{color:var(--acento)}
 /* guirnalda navidad */
 .guirnalda{display:none;height:16px;background:
  radial-gradient(circle at 10px 4px,#B3333B 4px,transparent 5px) 0 0/80px 16px,
@@ -712,3 +711,24 @@ footer .suscribe .btn{background:#F3BE4A;border-color:#F3BE4A;color:#22304A}
 @media (max-width:900px){.abrigos.comunion .dto{font-size:15px}.abrigos.comunion .precios s,.abrigos.comunion .precios del{white-space:nowrap}}
 /* Portada: sin botón flotante de WhatsApp en ordenador; en el móvil está la barra de abajo */
 body.portada .wa{display:none}
+
+/* menú: página actual (la marca comun.js) */
+nav.main a[aria-current]:not(.of){color:#A3202E;font-weight:700}
+nav.main a[aria-current]:not(.of):after{transform:scaleX(1)}
+nav.main a.of[aria-current]{box-shadow:0 0 0 2px var(--crema),0 0 0 4px #B3333B}
+/* «Atrás», en la cabecera de todas las páginas */
+.volver{display:inline-flex;align-items:center;gap:7px;flex:none;border:1.5px solid var(--noche);border-radius:99px;padding:7px 15px;font-weight:500;white-space:nowrap}
+.volver[hidden]{display:none}
+.hd .left a.volver:hover{background:var(--noche);color:var(--crema);text-decoration:none}
+/* comunión rebajada dentro de la tienda */
+.reb-cat{margin-bottom:56px}.reb-cat[hidden]{display:none}
+.cat-tit{font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-bottom:22px}
+.reb-cat .r-card h4{font-size:20px;line-height:1.2;margin:14px 0 4px}
+@media (max-width:900px){
+ .hd .left{display:flex}.hd .left .dir{display:none}
+ .volver{padding:7px 11px;font-size:14px;gap:5px}
+ .hd{column-gap:12px}.hd .right{gap:8px}
+ .hd .right .tel-hd{display:none} /* «Llamar» ya está en la barra fija de abajo */
+ .reb-cat .r-card h4{font-size:17px}
+}
+#filtros{scroll-margin-top:170px}@media (max-width:900px){#filtros{scroll-margin-top:130px}}
