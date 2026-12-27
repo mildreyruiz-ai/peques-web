@@ -1,6 +1,6 @@
 // OFERTAS DE NAVIDAD · Pantalla inicial (index.html)
 // Para cambiar una oferta, edita el texto entre comillas. Para quitarla, borra su bloque { ... }.
-// Fuera de las fechas "desde"/"hasta", la portada lleva directamente a la tienda.
+// Pasada la fecha "hasta", index.html enseña la portada de comunión (_herramientas/portada_enero.py).
 const CAMPANA = {
   activa: true,
   desde: "2026-12-01",
@@ -12,7 +12,7 @@ const CAMPANA = {
   reyes: { hasta: "2027-01-05", texto: "Reserva hoy su regalo de Reyes por WhatsApp. El 5 de enero es el último día de tienda antes de Reyes.", boton: "Reservar su regalo" },
   sello: ["Hasta", "-50%", "rebajas"],
   cinta: ["Ropa de temporada hasta -50 %", "Vestidos de comunión en rebajas", "Envolvemos tus regalos gratis", "Compras de Navidad: cambios hasta el 15 de enero", "Hasta el 6 de enero", "Plaza Mayor, 21, Local 4, 13001 Ciudad Real", "Reserva por WhatsApp"],
-  condiciones: "Descuentos válidos hasta el 6 de enero de 2027 o fin de existencias, en la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
+  condiciones: "Rebajas de Navidad hasta el 6 de enero de 2027 o fin de existencias. Los vestidos y trajes de comunión rebajados son modelos únicos y mantienen su descuento hasta que se vendan. En la tienda de Plaza Mayor, 21, Local 4, 13001 Ciudad Real. No acumulables con otras promociones. El descuento se aplica sobre el precio marcado en tienda."
 };
 
 // Prendas destacadas en la portada (fotos de la tienda, 21/12/2026).

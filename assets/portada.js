@@ -1,5 +1,6 @@
 // Portada de Navidad: pinta las ofertas, la cuenta atrás, la nieve y las ideas de regalo.
 (function () {
+  if (!campanaActiva()) return; // desde el 7 de enero se ve la portada de comunión
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const WA = "34630201072";
