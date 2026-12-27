@@ -36,6 +36,14 @@
     </article>`;
   }).join("");
 
+  // mensaje de Reyes
+  const rey = CAMPANA.reyes, xr = $("#xReyes");
+  if (rey && xr && new Date() <= new Date(rey.hasta + "T23:59:59")) {
+    const m = encodeURIComponent("Hola Peque's, quiero reservar un regalo de Reyes. Busco: ... Talla: ...");
+    xr.innerHTML = `${esc(rey.texto)} <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${m}">${esc(rey.boton)} →</a>`;
+    xr.hidden = false;
+  }
+
   // cuenta atrás hasta Reyes
   const dias = Math.ceil((new Date(CAMPANA.fechaReyes + "T00:00:00") - new Date()) / 864e5);
   if (dias > 0) { $("#dias").textContent = dias; $("#diasTx").textContent = dias === 1 ? "día" : "días"; $("#cuenta").hidden = false; }

@@ -732,3 +732,12 @@ nav.main a.of[aria-current]{box-shadow:0 0 0 2px var(--crema),0 0 0 4px #B3333B}
  .reb-cat .r-card h4{font-size:17px}
 }
 #filtros{scroll-margin-top:170px}@media (max-width:900px){#filtros{scroll-margin-top:130px}}
+/* Mensaje de Reyes en la portada */
+.fx-hero .reyes{margin-top:22px;max-width:480px;font-size:17px;line-height:1.45;border-left:3px solid var(--nav-oro);padding-left:14px}
+.fx-hero .reyes[hidden]{display:none}
+.fx-hero .reyes a{color:var(--nav-oro);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.ventaja a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){
+ .fx-hero .reyes{margin-top:14px;font-size:15px;line-height:1.4}
+ nav.main{padding-top:6px} /* el borde del botón «Navidad» no se corta */
+}

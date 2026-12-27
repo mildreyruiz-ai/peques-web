@@ -114,3 +114,13 @@
  .r-ficha .con-colores{grid-template-columns:62px 1fr;gap:10px}.r-colores span{font-size:12px}.r-vistas{gap:10px}.r-vistas button{width:62px}
 }
 @media (prefers-reduced-motion:reduce){.r-card .ph img{transition:none}}
+/* Móvil: cabecera corta para que las prendas se vean antes */
+@media (max-width:900px){
+ .r-hero .trio{display:none}
+ .r-hero .tx{padding:20px 0 18px;min-width:0}
+ .r-hero h1{font-size:34px}.r-hero h1 em{display:inline}
+ .r-hero p{font-size:15px;line-height:1.45;margin:10px 0 14px}
+ .r-hero .ctas{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -18px;padding:0 18px 2px;scrollbar-width:none}
+ .r-hero .ctas .btn{flex:none;padding:11px 16px;font-size:14px;white-space:nowrap}
+ .r-lista{padding-top:14px}.r-sec{padding-top:20px}
+}
